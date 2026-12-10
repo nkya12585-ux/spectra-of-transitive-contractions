@@ -1,0 +1,1665 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[letterpaper,hmargin=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+
+% Match the compact title, byline, and abstract spacing of the v6 layout.
+\makeatletter
+\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep22\p@}{}{}
+\patchcmd{\@setabstracta}{\skip@20\p@}{\skip@16\p@}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@17\p@}{}{}
+\makeatother
+
+\title[Spectra of transitive contractions]{Spectra of transitive contractions\\
+and Halmos's third problem}
+\author{Li Gao}
+\address{Wuhan Institute of Quantum Technology, Wuhan 430075, China}
+\email{gao.li@whu.edu.cn}
+
+\author{Zerong Li}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{2023302012015@whu.edu.cn}
+
+\author{Maofa Wang}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{mfwang.math@whu.edu.cn}
+
+\date{December 10, 2026}
+\subjclass[2020]{Primary 47A15. Secondary 47A10, 47B40}
+\keywords{Transitive operators, contractions, prescribed spectra, invariant subspaces, quasinilpotent operators}
+
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{unnumberedremark}{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lat}{\operatorname{Lat}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ball}{\mathcal I}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\hypersetup{
+  pdfauthor={Li Gao, Zerong Li, and Maofa Wang},
+  pdftitle={Spectra of transitive contractions and Halmos's third problem},
+  pdfsubject={A prescribed-spectrum construction for Hilbert-space contractions}
+}
+
+\begin{document}
+
+\begin{abstract}
+The invariant subspace problem asks whether every bounded linear operator
+on a separable infinite-dimensional complex Hilbert space has a nontrivial
+closed invariant subspace. A December 2026 preprint by Claude (Anthropic)
+presents a counterexample on \(\ell^2\). Building on that construction, we prove that
+\(K\subset\C\) is the spectrum of a transitive contraction if and only if
+it is nonempty, compact, connected, contained in the closed unit disc,
+and omits at least one point of the unit circle. We use marked normal comparison
+matrices and polynomial interpolation to control the spectrum while
+preserving polynomial separation. Each admissible \(K\) is also the
+Fredholm essential spectrum of a realization whose powers and adjoint
+powers converge strongly to zero. As a direct application of the case
+\(K=[0,1]\), the Foia\c{s}--Pearcy functional calculus gives a counterexample
+to Halmos's third problem: an invertible contraction with a nontrivial
+closed invariant subspace and a transitive inverse.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let \(H\) be a separable infinite-dimensional complex Hilbert space
+and let \(\mathcal B(H)\) denote the bounded linear operators on \(H\).
+For \(T\in\mathcal B(H)\), write \(\Lat(T)\) for its lattice of
+closed invariant subspaces. We call \(T\) \emph{transitive} if its only
+closed invariant subspaces are \(\{0\}\) and \(H\).
+In a December 2026 preprint, Claude (Anthropic) presents a transitive
+contraction on \(\ell^2\)~\cite{Claude}. We ask which compact sets
+can occur as the spectrum of a transitive contraction.
+
+Write \(\D=\{z\in\C:\abs z<1\}\) and \(\T=\partial\D\).
+The spectrum of a contraction lies in \(\overline{\D}\).
+A disconnected spectrum gives a nontrivial closed invariant subspace
+by a Riesz projection, and Brown, Chevreau, and Pearcy prove that a
+contraction whose spectrum contains all of \(\T\) has a nontrivial
+closed invariant subspace \cite[Corollary~1.2]{BCP}.
+Our main theorem shows that these restrictions suffice.
+We write \(\sigma_{\mathrm e}\) for the Fredholm essential spectrum
+and call a contraction \(A\) of class \(C_{00}\) if \(A^n\) and
+\((A^*)^n\) both converge strongly to zero.
+
+\begin{theorem}\label{thm:main}
+For a subset \(K\) of \(\C\), the following are equivalent.
+\begin{enumerate}
+\item \(K\) is the spectrum of a transitive contraction on \(H\).
+\item \(K\) is nonempty, compact, and connected, and it satisfies
+\[
+ K\subseteq\overline{\D},\qquad \T\nsubseteq K.
+\]
+\item There is a transitive contraction \(A\) of class \(C_{00}\)
+on \(H\) with
+\[
+ \sigma(A)=\sigma_{\mathrm e}(A)=K.
+\]
+\end{enumerate}
+\end{theorem}
+
+As an application of Theorem~\ref{thm:main}, we use the
+\(C_{00}\) realization with \(K=[0,1]\) to obtain a \mbox{counterexample}
+to Halmos's third problem. The problem asks whether the inverse of an \mbox{invertible operator}
+with a nontrivial closed invariant subspace must also have one
+\cite[Problem~3]{Halmos}.
+
+For a closed \(T\)-invariant subspace
+\(M\), invariance under \(T^{-1}\) is equivalent to \(TM=M\).
+\mbox{Ji, Jiang, and Wang} give an affirmative answer for invertible
+trace-class perturbations of subnormal operators
+\cite[Corollary~3.4]{JJW}. The transfer from the interval realization to the \mbox{counterexample}
+uses the Foia\c{s}--Pearcy functional calculus
+\cite[Theorem~5.1 and Corollary~5.3]{FP} (Corollary~\ref{cor:halmos}).
+
+\begin{samepage}
+The proof uses the Reach and Split properties of Claude's
+finite-dimensional coupling \cite[Lemma~3.2]{Claude} and the
+averaging argument of Badea \cite[Theorem~7.3]{Badea}, applied to
+towers that contain normal comparison blocks with spectra
+approximating \(K\). The finite-dimensional coupling used here is
+proved in Appendix~\ref{app:finite}; the argument does not assume
+the full infinite-dimensional conclusion of \cite{Claude}.
+\par
+\end{samepage}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:main}}{Proof of Theorem 1.1}}
+\label{sec:classification}
+
+\begin{proof}
+\emph{\((1)\Rightarrow(2)\).}
+The spectrum is nonempty and compact, and contractivity puts it in
+\(\overline{\D}\). Riesz projections give connectedness
+\cite[Theorem~5.25]{BS}, and the Brown--Chevreau--Pearcy theorem
+excludes \(\T\subseteq K\) \cite[Corollary~1.2]{BCP}.
+
+\noindent\emph{\((2)\Rightarrow(3)\).}
+Iterate Proposition~\ref{prop:extension} for the given \(K\).
+Proposition~\ref{prop:limit} gives a \(C_{00}\) contraction \(A\) with
+\(\sigma(A)=\sigma_{\mathrm e}(A)=K\).
+The marked-copy estimates in Section~\ref{sec:apply-separation}
+allow us to apply Proposition~\ref{prop:marked-separation}, so \(A\)
+is transitive.
+
+\noindent\emph{\((3)\Rightarrow(1)\).}
+The operator in (3) realizes (1).
+\end{proof}
+
+\paragraph{Essential spectrum of a transitive operator.}
+For a transitive \(A\), both \(A\) and \(A^*\) have empty point
+spectrum. Hence each Fredholm translate \(A-\lambda I\) is injective
+with dense, closed range and is invertible. Thus
+\(\sigma(A)=\sigma_{\mathrm e}(A)\).
+If \(A\) is also a contraction with spectrum meeting \(\T\),
+spectral mapping and contractivity give \(\norm{A^n}=1\) for all \(n\ge1\).
+
+\section{Finite-dimensional inputs}\label{sec:inputs}
+
+For a nilpotent matrix \(t\), set
+\[
+ \ball(t)=\{U\in t^2\C[t]:\norm U\le1\}.
+\]
+Recall that a cyclic nilpotent on a space of dimension \(d\)
+has nilpotency index \(d\).
+
+\begin{lemma}[Claude's coupling lemma]\label{lem:coupling}
+Let \(t\) be a cyclic nilpotent on a finite-dimensional Hilbert
+space \(E\), and let \(\tau,\eta>0\). There are an integer
+\(D\ge3\), a cyclic nilpotent \(B\) on \(E^{\oplus D}\), and
+\(\mu>0\) with \(\norm{B-t^{\oplus D}}<\tau\) and the following
+properties. Index the blocks by \(0,\ldots,D-1\).
+\begin{enumerate}
+\item If \(\norm v,\norm w\le2\) and
+\(\norm{\sqrt2 v_0},\norm{\sqrt2 w_{D-1}}\ge 1/2\),
+then some \(U\in\ball(B)\) satisfies
+\(\Rea\langle Uv,w\rangle\ge\mu\).
+\item For all \(U_-,U_+\in\ball(t)\), some \(U\in\ball(B)\) satisfies
+\[
+ \norm{U-\diag(U_-,0,\ldots,0,U_+)}\le\eta.
+\]
+\end{enumerate}
+\end{lemma}
+
+\noindent\emph{Source and normalization.} The perturbation, Reach, and
+Split estimates are parts (a)--(c) of Claude's Lemma~3.2 \cite{Claude}.
+For a strict contraction \(t\), its splitting bound is
+\(24L(t)\tau_0\) at perturbation tolerance \(\tau_0\), where
+\(L(t)\) is finite. Taking \(\tau_0\) small gives both tolerances.
+For general \(t\), apply the lemma to a sufficiently small positive
+multiple of \(t\) and rescale the resulting nilpotent. The set
+\(\ball(t)\) is invariant under nonzero scalar rescaling of \(t\).
+Appendix~\ref{app:finite} includes the coupling argument and its estimates.
+
+For \(p(z)=\sum_k c_k z^k\) and \(R\ge1\), set
+\(C_R(p)=\sum_{k\ge1} k\abs{c_k}R^{k-1}\).
+If \(\norm X,\norm Y\le R\), telescoping the powers gives
+\begin{equation}\label{eq:lipschitz}
+ \norm{p(X)-p(Y)}\le C_R(p)\norm{X-Y}.
+\end{equation}
+The same bound applies to scalar arguments.
+
+\begin{lemma}[Auxiliary blocks for the interval]\label{lem:aux}
+Given \(\rho,b_0>0\), there is a strict cyclic nilpotent contraction
+\(W\) with a unit vector \(u\) such that \(\norm{(I-W)u}\le\rho\).
+For every polynomial \(p\), it satisfies
+\begin{equation}\label{eq:auxbound}
+ \norm{p(W)}\le \sup_{x\in[0,1]}\abs{p(x)}+b(\alpha)C_3(p),
+ \qquad 0<b(\alpha)\le b_0 .
+\end{equation}
+The parameter \(\alpha\in(0,1)\) may be chosen arbitrarily small
+before the dimension and the vector \(u\) are chosen.
+\end{lemma}
+
+\begin{proof}
+Let \(J_\ell\) be the forward shift on \(\ell\) coordinates, with
+last coordinate sent to zero, and use the principal branch to put
+\[
+ f_\alpha(z)=1-(1-z)^\alpha=\sum_{k\ge1} a_kz^k,\qquad
+ W=r f_\alpha(J_\ell),\quad 0<r<1 .
+\]
+The coefficients satisfy \(a_k>0\), \(a_1=\alpha\), and
+\(\sum_{k\ge1}a_k=1\), the last by the radial limit at \(1\).
+Thus \(\norm W\le r\). Since \(f_\alpha\) vanishes at \(0\),
+\(W\) is nilpotent. The leading coefficients \((r\alpha)^j\)
+in the orbit \(W^j e_0\) show that it is cyclic. For
+\(u=\ell^{-1/2}\sum_{j=0}^{\ell-1}e_j\) one has
+\(\norm{(I-J_\ell^k)u}=\sqrt{\min(k,\ell)/\ell}\le1\) for all \(k\ge1\).
+For \(1\le N<\ell\) this gives
+\begin{equation}\label{eq:witness}
+ \norm{(I-W)u}\le (1-r)+\sqrt{N/\ell}+(N+1)^{-\alpha}.
+\end{equation}
+Here \(\sum_{k>N}a_k=\prod_{j=1}^N(1-\alpha/j)\le(N+1)^{-\alpha}\)
+by the binomial recurrence. For fixed \(\alpha\), choose \(r\)
+near \(1\), then \(N\) large, and then \(\ell\) large.
+
+For \(z\in\overline{\D}\), the modulus of \((1-z)^\alpha\)
+is at most \(2^\alpha\), and its argument, when defined, is in
+\([-\pi\alpha/2,\pi\alpha/2]\). Hence
+\begin{equation}\label{eq:strip}
+ \sup_{0\le r\le1,\ z\in\overline{\D}}\dist(r f_\alpha(z),[0,1])
+ \le b(\alpha):=2^\alpha-1+2^\alpha\sin(\pi\alpha/2).
+\end{equation}
+In particular \(b(\alpha)\to0\) as \(\alpha\downarrow0\).
+For each \(k\), \(J_\ell^k\) is the compression of multiplication
+by \(z^k\) on \(L^2(\T)\) to \(H_\ell=\operatorname{span}\{1,z,\ldots,z^{\ell-1}\}\).
+Because \(H_\ell=H^2\ominus z^\ell H^2\) is semi-invariant for
+multiplication by \(z\), this compression is multiplicative on
+polynomials; by uniform polynomial approximation in the disc algebra,
+the same compression represents the functional calculus for every
+disc-algebra function. Apply this to \(p\circ(rf_\alpha)\). The operator norm is
+bounded by the supremum of the scalar function on the circle.
+Comparing each \(r f_\alpha(z)\) to the nearest point of \([0,1]\)
+by \eqref{eq:lipschitz} gives \eqref{eq:auxbound}, since both
+arguments have modulus at most \(3\).
+\end{proof}
+
+\begin{lemma}[Nilpotent approximation with marked entries]\label{lem:path}
+Let \(L\subset\C\) be compact and connected with \(0\in L\).
+Given a finite list \(\nu_1,\ldots,\nu_q\) in \(L\) and
+\(\epsilon>0\), there are a diagonal normal matrix \(S\)
+with diagonal entries in \(L\) and a nilpotent \(V\) on the same
+finite-dimensional Hilbert space such that \(\norm{V-S}<\epsilon\).
+The matrix \(S\) has distinct marked one-dimensional coordinate
+spaces on which its actions are \(\nu_1,\ldots,\nu_q\), respectively.
+\end{lemma}
+
+\begin{proof}
+We first prove a spectral density estimate for a parameter
+\(0<\eta<1/4\), to be fixed later in the proof.
+Take \(W=r f_\alpha(J_\ell)\) from
+Lemma~\ref{lem:aux} with \(b(\alpha)<\eta\) and
+\(\norm{(I-W)u}<\eta\).
+The distance from \(r f_\alpha(z)\) to \([0,1]\) on \(\T\) is at most
+\(b(\alpha)\). Let \(g(z)\) be the metric projection of
+\(r f_\alpha(z)\) onto the closed convex set \([0,1]\). Since
+\(r f_\alpha\) is continuous on \(\T\), so is \(g\); hence
+multiplication by \(g\) on \(L^2(\T)\) is bounded, and its
+compression to \(\operatorname{span}\{1,z,\ldots,z^{\ell-1}\}\)
+is a positive contraction \(B\). Then
+\(\norm{W-B}<\eta\), and \(\norm{(I-B)u}<2\eta\) gives
+\(\norm{B}>1-2\eta\).
+
+For \(0<x<\norm B\), suppose \(\dist(x,\sigma(B))>\eta\).
+Since \(\norm{B+s(W-B)}\le1+\eta<2\) for \(0\le s\le1\), every
+spectral point of \(B+s(W-B)\) lies strictly inside the square
+\((-2,2)\times(-2,2)\). Since \(\sigma(B)\subseteq\mathbb{R}\), every \(z\) on the vertical
+line \(\Rea z=x\) satisfies \(\dist(z,\sigma(B))\ge\dist(x,\sigma(B))>\eta\).
+By the resolvent bound for the self-adjoint matrix \(B\), the line
+\(\Rea z=x\) stays in the resolvent of \(B+s(W-B)\) for \(0\le s\le1\),
+so the closed rectangular contour
+\(\Gamma=\partial([x,2]\times[-2,2])\) remains in the resolvent
+set throughout \(0\le s\le1\). The corresponding Riesz projection
+for \(\Gamma\) therefore has constant rank. At \(s=0\) its range
+contains the eigenspace at \(\norm B\), and at \(s=1\) it has rank
+zero since \(W\) is nilpotent. Thus \(\dist(x,\sigma(B))\le\eta\)
+on \((0,\norm B)\). By continuity of distance and the bound on
+\(\norm B\), every point of \([0,1]\) is within \(2\eta\) of
+\(\sigma(B)\). For related spectral density estimates and the use of
+polynomial images of positive matrices, see \cite[Corollary~2.3 and
+proof of Theorem~2.8]{Skoufranis}.
+
+The open \(\epsilon/8\)-neighborhood of \(L\) is connected: each point
+in it can be joined within the neighborhood to a nearest point of \(L\).
+Being open and connected in the plane, it is polygonally connected.
+Choose a polygonal path \(\gamma:[0,1]\to\C\) in this neighborhood
+that starts at \(0\) and visits every \(\nu_j\), at times \(s_j\).
+By polynomial approximation on \([0,1]\), choose a polynomial \(p_0\)
+with \(\sup_{[0,1]}\abs{p_0-\gamma}<\epsilon/16\), and set
+\(p(t)=p_0(t)-p_0(0)\). Since \(\gamma(0)=0\), we have
+\(\abs{p_0(0)}<\epsilon/16\), \(p(0)=0\), and
+\(\sup_{[0,1]}\abs{p-\gamma}<\epsilon/8\).
+For this fixed \(p\), choose \(\eta\) small enough that
+\(\norm{p(W)-p(B)}<\epsilon/2\), by telescoping powers, and that
+each \(p(s_j)\) is within \(\epsilon/8\) of some \(p(\lambda_j)\)
+with \(\lambda_j\in\sigma(B)\), by uniform continuity and the
+spectral density estimate. The matrix \(p(W)\) is nilpotent.
+
+Use an orthonormal eigenbasis for \(B\), taking a separate copy of
+the pair \((p(W),p(B))\) for each mark so the marked lines are
+distinct. In the \(j\)-th copy replace the entry \(p(\lambda_j)\)
+by \(\nu_j\), which moves that entry by
+\[
+ \abs{p(\lambda_j)-\nu_j}
+ \le\abs{p(\lambda_j)-p(s_j)}+\abs{p(s_j)-\gamma(s_j)}
+ <\epsilon/8+\epsilon/8=\epsilon/4.
+\]
+Replace every other diagonal entry \(p(\lambda)\)
+(\(\lambda\in\sigma(B)\subseteq[0,1]\)) by a nearest point of \(L\);
+each such move costs at most
+\[
+ \dist(p(\lambda),L)
+ \le\abs{p(\lambda)-\gamma(\lambda)}+\dist(\gamma(\lambda),L)
+ <\epsilon/8+\epsilon/8=\epsilon/4.
+\]
+Hence the resulting diagonal matrix \(S\) satisfies
+\(\norm{S-p(B)^{\oplus q}}\le\epsilon/4\). Taking \(V=p(W)^{\oplus q}\)
+gives \(\norm{V-S}<\epsilon/2+\epsilon/4<\epsilon\). An empty list
+of marks is handled by \(S=V=0\) on a line.
+\end{proof}
+
+\section{Peak points and polynomial interpolation}\label{sec:geometry}
+
+Assume henceforth that \(K\) satisfies the conditions in
+Theorem~\ref{thm:main}. We choose \(a_m\in\D\) and decreasing
+compact sets \(L_m\) with \(a_m\in L_m\), for \(m\ge0\).
+In each case below there is a rational function \(h_m\) with
+\[
+ h_m(a_m)=1,\qquad
+ \abs{h_m(z)}<1\quad(z\in L_m\setminus\{a_m\}),
+\]
+whose only possible finite pole lies in the unbounded component
+of \(\C\setminus L_m\).
+
+\subsection*{\texorpdfstring{Case 1: \(K\cap\D\neq\emptyset\)}{Case 1: K meets the open disc}}
+Join a point \(\zeta\in\T\setminus K\) by a segment to a point
+in \(K\cap\D\). Let \(w\) be an interior point of the segment
+just before its first contact with \(K\), and take a nearest
+point \(a\in K\) to \(w\). The first contact is in \(\D\).
+As \(w\) approaches it, every nearest point also approaches it,
+so we may take \(a\in\D\). Put \(b=(w+a)/2\).
+For \(z\in K\),
+\[
+ \abs{z-b}\ge\abs{z-w}-\abs{w-b}\ge\abs{a-b},
+\]
+with equality only at \(a\) by the equality case of the triangle
+inequality.
+The segment from \(b\) to \(w\) lies in \(\C\setminus K\).
+The original segment to \(\zeta\) and the outward ray from \(\zeta\)
+join it to infinity. Take \(a_m=a\), \(L_m=K\), and
+\(h_m(z)=(a-b)/(z-b)\). At stage \(m\) we use compact connected
+sets of the form
+\[
+ P_m=a+(1-s_m)(K-a),\qquad 0<s_m<1.
+\]
+They lie in \(\D\), contain \(a_m,a_{m+1}\), and converge to
+\(L_m\) in Hausdorff distance as \(s_m\downarrow0\).
+
+\subsection*{\texorpdfstring{Case 2: \(K\subseteq\T\)}{Case 2: K lies in the unit circle}}
+Then \(K\) is a proper closed subarc of \(\T\) or a single point.
+Choose \(u\in K\) and a strictly increasing sequence
+\(0<r_m<1\) with \(1-r_m<2^{-m-4}\). Set
+\[
+ a_m=r_m u,\qquad L_m=K\cup[a_m,u],\qquad b_m=(r_m/2)u .
+\]
+The point \(a_m\) is the unique nearest point of \(L_m\) to
+\(b_m\). Along the radial segment this is immediate, and a
+point of \(\T\) has distance at least \(1-r_m/2>r_m/2\)
+from \(b_m\). The circle of radius \(r_m/2\) centered at \(0\),
+followed by an outward ray in a direction omitted by \(K\), joins
+\(b_m\) to infinity in the complement. Set
+\(h_m(z)=(a_m-b_m)/(z-b_m)\). For \(r_{m+1}<r'_m<1\), use
+\[
+ P_m=r'_m K\cup[a_m,r'_m u].
+\]
+These compact connected sets lie in \(\D\), contain
+\(a_m,a_{m+1}\), and approach \(L_m\) in Hausdorff distance
+as \(r'_m\uparrow1\). Every point of \(P_m\) is within
+\(1-r_m\) of \(K\), and every point of \(K\) is within
+\(1-r'_m\) of \(r'_m K\).
+
+\begin{lemma}[Polynomial interpolation]\label{lem:lifts}
+Let \(A=aI+t\), where \(a=a_m\) and \(t\) is nilpotent of index
+\(d\ge1\) (the least positive integer for which \(t^d=0\)). For every \(\epsilon>0\) there is a family of
+polynomials \(q_U\), indexed by \(U\in\ball(t)\), with
+uniformly bounded degrees and coefficients and with
+\[
+ q_U(A)=U,\qquad \sup_{L_m}\abs{q_U}\le\epsilon .
+\]
+The family can also be chosen so that \(q_U\) is divisible by
+\((z-a_{m+1})^2\) for every \(U\).
+\end{lemma}
+
+\begin{proof}
+Write \(L=L_m\), \(h=h_m\), \(c=a_{m+1}\), and let \(\Omega\) be the
+unbounded component of \(\C\setminus L\). We prove the version with
+the double zero at \(c\); the other version is weaker.
+If \(d\le2\), then \(t^2\C[t]=\{0\}\) and \(q_0=0\) works, so let \(d\ge3\).
+
+\emph{Step 1: reduction to a basis.}
+Since the minimal polynomial of \(t\) is \(z^d\), the powers
+\(I,t,\ldots,t^{d-1}\) are linearly independent. Thus every
+\(U\in t^2\C[t]\) has a unique expansion
+\(U=\sum_{k=2}^{d-1}c_k(U)t^k\). The coordinates \(c_k\) are linear
+and \(\ball(t)\) is compact, so \(\abs{c_k(U)}\le C_0\) on
+\(\ball(t)\) for some \(C_0\ge1\).
+Suppose that for each \(k\) there is a polynomial \(q_k\) with
+\begin{equation}\label{eq:basis-lift}
+ q_k(A)=t^k,\qquad (z-c)^2\mid q_k,\qquad
+ \sup_L\abs{q_k}\le\epsilon/(dC_0).
+\end{equation}
+Then \(q_U=\sum_kc_k(U)q_k\) has \(q_U(A)=U\), is divisible by
+\((z-c)^2\), satisfies \(\sup_L\abs{q_U}\le\epsilon\), and has degree at
+most \(\max_k\deg q_k\). If \(q_k(z)=\sum_j b_{kj}z^j\), the
+coefficient of \(z^j\) in \(q_U\) has modulus at most
+\(C_0\sum_k\abs{b_{kj}}\). Fix \(k\) and \(\epsilon'>0\).
+
+\emph{Step 2: the algebraic condition.}
+Put \(p=(z-a)^k\), so \(p(A)=t^k\). If \(c\ne a\), let
+\(\ell=(z-c)^2\); since \(\ell(a)\ne0\), there is a polynomial \(r\)
+with \(\ell r\equiv1\pmod{(z-a)^d}\), and we set \(s=pr\).
+If \(c=a\), let \(\ell=1\) and \(s=p\). In both cases
+\(\ell s\equiv p\pmod{(z-a)^d}\), \(s(a)=0\), and
+\((z-c)^2\mid\ell s\). For any polynomial \(v\), put
+\begin{equation}\label{eq:q-form}
+ q=\ell s\bigl(1+(z-a)^dv\bigr).
+\end{equation}
+Then \(q\equiv p\pmod{(z-a)^d}\). Since \((A-aI)^d=t^d=0\), this gives
+\(q(A)=p(A)=t^k\), and \((z-c)^2\mid q\).
+
+\emph{Step 3: a peak sequence.}
+Put \(H_N=1-(1-h^N)^d\). We claim \(\sup_L\abs{\ell sH_N}\to0\).
+On \(L\) we have \(\abs h\le1\), hence \(\abs{H_N}\le1+2^d\).
+Let \(\eta>0\). Since \(s(a)=0\), there is \(\rho>0\) with
+\(\abs{\ell s}\le\eta/(1+2^d)\) on \(L\cap\{\abs{z-a}<\rho\}\).
+If \(L'=L\cap\{\abs{z-a}\ge\rho\}\) is empty, the desired estimate
+already holds. Otherwise \(L'\) is compact and \(\abs h\le\theta\)
+there for some \(\theta<1\), and the binomial expansion
+gives \(\abs{H_N}\le(1+\theta^N)^d-1\to0\). Hence
+\(\sup_L\abs{\ell sH_N}\le\eta\) for large \(N\).
+
+\emph{Step 4: Runge approximation.}
+Put \(G_N=(H_N-1)/(z-a)^d=-(1-h^N)^d/(z-a)^d\). Since \(h(a)=1\),
+\(1-h^N\) vanishes at \(a\), so \((1-h^N)^d\) has a zero of order at
+least \(d\) there and the singularity of \(G_N\) at \(a\) is removable.
+The other poles of \(G_N\) are poles of \(h\) and lie in \(\Omega\).
+Thus \(G_N\) is holomorphic near the compact set
+\(\widehat L=\C\setminus\Omega\), whose complement is connected.
+By Runge's theorem \cite[Theorem~13.6]{Rudin}, for every \(\eta>0\)
+there is a polynomial \(v\) with
+\(\sup_{\widehat L}\abs{G_N-v}\le\eta/(1+\sup_L\abs{\ell s(z-a)^d})\).
+Since \(1+(z-a)^dG_N=H_N\), the polynomial \eqref{eq:q-form} satisfies
+\[
+ q=\ell sH_N+\ell s(z-a)^d(v-G_N),\qquad
+ \sup_L\abs q\le\sup_L\abs{\ell sH_N}+\eta .
+\]
+Choosing \(N\) by Step~3 and then \(v\) gives \(\sup_L\abs q\le\epsilon'\).
+With \(\epsilon'=\epsilon/(dC_0)\) this proves \eqref{eq:basis-lift},
+and Step~1 completes the proof.
+\end{proof}
+
+\section{The finite extension}\label{sec:extension}
+
+Fix \(m\ge0\) and a strict contraction \(A_m=a_mI+t_m\) on \(E_m\) with
+\(t_m\) cyclic nilpotent. First retain a family \(q_{m,U}\)
+(\(U\in\ball(t_m)\)) from Lemma~\ref{lem:lifts} with
+\(\sup_{L_m}\abs{q_{m,U}}\le1/4\), along with all earlier families.
+Put \(c=a_{m+1}\) and take positive budgets
+\(\gamma=\gamma_{m+1}\) and \(\delta=\delta_{m+1}\) satisfying
+\eqref{eq:gamma}--\eqref{eq:delta}. Their bounds depend only on data
+already chosen at stages \(\le m\).
+An \emph{old block} of \((E_m\oplus F)^{\oplus D}\) is the \(E_m\)
+summand of one copy of \(E_m\oplus F\); let \(J_-,J_+\) be the
+inclusions of \(E_m\) onto the first and last old blocks.
+
+\begin{proposition}[One extension step]\label{prop:extension}
+There are a compact set \(P_m\subseteq\D\), a finite-dimensional space
+\(F_m\), a normal operator \(D_m\) on \(F_m\), an integer \(D\ge3\), and a
+strict contraction \(A_{m+1}=cI+t_{m+1}\) on
+\(E_{m+1}=(E_m\oplus F_m)^{\oplus D}\) with \(t_{m+1}\) cyclic nilpotent,
+such that the following hold.
+\begin{enumerate}
+\item \(\sigma(D_m)\subseteq P_m\), and \(\sigma(D_m)\) contains a finite
+set \(Z_m\) with \(\dist(\lambda,Z_m)\le2^{-m-3}\) for all \(\lambda\in K\).
+Moreover,
+\begin{gather}
+ \sup_{P_m}\abs{q_{i,U}}\le1\quad(0\le i\le m,\ U\in\ball(t_i)),
+ \label{eq:scalar-bounds}\\
+ \sup_{z\in P_m}\dist(z,K)\le2^{-m-3},\qquad
+ \sup_{z\in K}\dist(z,P_m)<2^{-m-4}.
+ \label{eq:geometry-bounds}
+\end{gather}
+\item \(\norm{A_{m+1}-(A_m\oplus D_m)^{\oplus D}}\le\delta\).
+\item \textup{(Reach)} There is \(\mu_{m+1}>0\) such that for
+\(v,w\in E_{m+1}\) satisfying
+\[
+ \max\{\norm v,\norm w\}\le2,\qquad
+ \min\{\norm{\sqrt2J_-^*v},\norm{\sqrt2J_+^*w}\}\ge\tfrac12,
+\]
+some \(U\in\ball(t_{m+1})\) has
+\(\Rea\langle Uv,w\rangle\ge\mu_{m+1}\).
+\item \textup{(Split)} For \(U_\pm\in\ball(t_m)\) there is
+\(U\in\ball(t_{m+1})\) with
+\(\norm{U-(J_-U_-J_-^*+J_+U_+J_+^*)}\le\gamma\).
+\end{enumerate}
+\end{proposition}
+
+We embed \(E_m\) into \(E_{m+1}\) by the isometry \((J_-+J_+)/\sqrt2\).
+
+\begin{proof}
+\emph{Step 1: scalar data.}
+Fix \(0<\kappa<\gamma/4\). By Lemma~\ref{lem:lifts} there is a family
+\(f_U\) (\(U\in\ball(t_m)\)) with \(f_U(A_m)=U\),
+\((z-c)^2\mid f_U\), \(\sup_{L_m}\abs{f_U}\le\kappa/2\), and uniformly
+bounded degrees and coefficients. Since \(L_m\subseteq L_i\) for
+\(i\le m\), uniform continuity and Section~\ref{sec:geometry} give
+\(P_m\) so close to \(L_m\) that \eqref{eq:scalar-bounds},
+\eqref{eq:geometry-bounds}, and \(\sup_{P_m}\abs{f_U}\le3\kappa/4\) hold.
+Choose a finite \(Z_m\subseteq P_m\) as in (1), using compactness of
+\(K\) and \eqref{eq:geometry-bounds}. At this point \(P_m\) and \(Z_m\)
+are fixed independently of the approximation tolerance in Step~2.
+The perturbation budget may be decreased further before that step.
+
+\emph{Step 2: the comparison block.}
+Let \(\epsilon>0\). Lemma~\ref{lem:path}, applied to \(P_m-c\) with
+marks \(a_m-c\) and \(\lambda-c\) (\(\lambda\in Z_m\)), gives a nilpotent
+\(V\) and a diagonal \(S=(a_m-c)P+S'\) on a space \(F\), with
+\(\norm{V-S}<\epsilon\) and \(P\) the rank-one projection onto the
+first mark. On \(E_m\otimes F\) put
+\[
+ W=cI+t_m\otimes P+I\otimes V .
+\]
+After triangularizing \(t_m\), \(W-cI\) is block triangular with
+diagonal blocks \(V\), hence nilpotent. Identify
+\(E_m\otimes\operatorname{ran}P\) with \(E_m\), and put
+\(F_m=E_m\otimes(\operatorname{ran}P)^\perp\) and
+\(D_m=I\otimes(cI+S')\). Then \(D_m\) is normal with
+\(Z_m\subseteq\sigma(D_m)\subseteq P_m\), and
+\(\norm{W-(A_m\oplus D_m)}<\epsilon\). Making the first superdiagonal
+of a Schur form of \(W-cI\) nonzero gives a cyclic nilpotent \(N\) with
+\(\norm{cI+N-W}<\epsilon\). Its nilpotency index is the full matrix
+dimension, since the product of the first superdiagonal entries
+occurs in its highest nonzero power. Thus \(N\) is cyclic. Since
+\(\norm{A_m\oplus D_m}\le\max(\norm{A_m},\max_{P_m}\abs z)<1\) and the
+constants \(C_1(f_U)\) are uniformly bounded, for small \(\epsilon\)
+we get \(\norm{cI+N}<1\), \(\norm{cI+N-A_m\oplus D_m}<\delta/2\), and,
+by \eqref{eq:lipschitz} and \(f_U(A_m\oplus D_m)=U\oplus f_U(D_m)\),
+\begin{equation}\label{eq:fU}
+ \norm{f_U(cI+N)-(U\oplus0)}\le\kappa/4+3\kappa/4=\kappa .
+\end{equation}
+
+\emph{Step 3: coupling.}
+Apply Lemma~\ref{lem:coupling}, in its rescaled form, to \(N\) with
+splitting error \(\gamma-2\kappa\) and perturbation tolerance so small
+that \(A_{m+1}=cI+t_{m+1}\) is a strict contraction with
+\(\norm{A_{m+1}-(cI+N)^{\oplus D}}<\delta/2\). With Step~2 this
+gives (2).
+
+\emph{Step 4: Reach.}
+The end components of \(v\) and \(w\) in \(E_m\oplus F_m\) have norms at
+least those of their old components, so (3) is part~(1) of
+Lemma~\ref{lem:coupling}.
+
+\emph{Step 5: Split.}
+Since \((z-c)^2\mid f_U\), we have \(f_U(cI+N)\in N^2\C[N]\). By
+\eqref{eq:fU}, \(G_U=f_U(cI+N)/(1+\kappa)\in\ball(N)\) and
+\(\norm{G_U-(U\oplus0)}\le2\kappa\). Part~(2) of
+Lemma~\ref{lem:coupling} gives \(U\in\ball(t_{m+1})\) within
+\(\gamma-2\kappa\) of \(\diag(G_{U_-},0,\ldots,0,G_{U_+})\), which is
+within \(2\kappa\) of \(J_-U_-J_-^*+J_+U_+J_+^*\) because the end blocks
+are orthogonal. This gives (4).
+\end{proof}
+
+\section{The norm limit, spectrum, and strong stability}\label{sec:limit}
+
+Start with \(E_0=\C\), \(A_0=a_0I\), and iterate
+Proposition~\ref{prop:extension}. Through the embeddings, the \(E_j\)
+increase; identify the completion of their union with \(H\).
+For each \(m\), let \(R_m\) act as \(A_m\) on \(E_m\), and, if it acts
+as \(X\) on \(E_j\) (\(j\ge m\)), as \((X\oplus D_j)^{\oplus D}\) on
+\(E_{j+1}\). The embeddings intertwine these actions and their adjoints,
+so \(R_m\) is a contraction reduced by every \(E_j\), \(j\ge m\).
+By Proposition~\ref{prop:extension}(2), \(\norm{R_{m+1}-R_m}\le\delta_{m+1}\).
+
+\emph{Tolerances.} At stage \(m\), after \(A_m\) and the family
+\(q_{m,U}\) have been fixed, let \(C_m\ge1\) bound \(C_1(q_{m,U})\) over
+\(\ball(t_m)\). Choose \(B_m\ge2^{m+1}\) with
+\(\norm{(zI-A_m)^{-1}}\le B_m\) whenever \(\dist(z,K)\ge2^{-m}\); this is
+possible since \(\dist(a_m,K)<2^{-m-4}\) and \(t_m\) is nilpotent.
+Choose \(k_m\ge\max(1,m)\) with \(\norm{A_m^{k_m}}\le2^{-m-1}\).
+With \(\delta_0=1\), choose positive budgets \(\gamma_{m+1}\) and then \(\delta_{m+1}\).
+\begin{align}
+ \gamma_{m+1}&\le 2^{-m-3}\min(1,\mu_1,\ldots,\mu_m),
+   \label{eq:gamma}\\
+ \delta_{m+1}&\le \min\left(
+  \frac{\delta_m}{2},\frac{\gamma_{m+1}}{2C_m},
+  \frac1{4B_m},\frac{2^{-m-2}}{k_m}\right),
+   \label{eq:delta}
+\end{align}
+The minimum in \eqref{eq:gamma} is \(1\) for \(m=0\).
+These choices precede the construction of \(A_{m+1}\) and its Reach margin
+\(\mu_{m+1}\); no future data are used. Then \(R_m\) converges in norm to a contraction \(A\) with
+\begin{equation}\label{eq:tail}
+ \norm{A-R_m}\le2\delta_{m+1}.
+\end{equation}
+
+\begin{proposition}\label{prop:limit}
+\(\sigma(A)=\sigma_{\mathrm e}(A)=K\), and \(A\) is of class \(C_{00}\).
+\end{proposition}
+
+\begin{proof}
+\emph{\(\sigma(A)\subseteq K\).} Let \(\dist(z,K)\ge2^{-m}\). For
+\(j\ge m\), \eqref{eq:geometry-bounds} gives
+\(\dist(z,\sigma(D_j))\ge2^{-m-1}\), so
+\(\norm{(zI-D_j)^{-1}}\le2^{m+1}\le B_m\). Hence \(zI-R_m\) is
+invertible on every \(E_j\), \(j\ge m\), with inverse of norm at most
+\(B_m\); these inverses are compatible and define
+\((zI-R_m)^{-1}\). As \(B_m\norm{A-R_m}\le1/2\), \(z\notin\sigma(A)\).
+
+\emph{\(K\subseteq\sigma_{\mathrm e}(A)\).} Let \(\lambda\in K\). For each
+\(m\) pick a unit eigenvector \(u_m\) of \(D_m\) in an \(F_m\)-summand of
+\(E_{m+1}\), with eigenvalue in \(Z_m\) within \(2^{-m-3}\) of
+\(\lambda\). Since \(R_mu_m=D_mu_m\),
+\(\norm{(A-\lambda I)u_m}\le2\delta_{m+1}+2^{-m-3}\to0\). As
+\(u_m\in E_{m+1}\ominus E_m\), the \(u_m\) are orthonormal and
+hence weakly null. If \(A-\lambda I\) were Fredholm, its restriction
+to the orthogonal complement of its finite-dimensional kernel would
+be bounded below. The projections of \(u_m\) onto that kernel tend to
+zero in norm, contradicting \(\norm{(A-\lambda I)u_m}\to0\).
+
+\emph{\(C_{00}\).} By telescoping and \eqref{eq:tail},
+\(\norm{A^{k_m}-R_m^{k_m}}\le2k_m\delta_{m+1}\le2^{-m-1}\), and likewise
+for adjoints. Since \(E_m\) reduces \(R_m\) to \(A_m\), for
+\(x\in E_m\)
+\[
+ \max\bigl(\norm{A^{k_m}x},\norm{(A^*)^{k_m}x}\bigr)\le2^{-m}\norm x .
+\]
+For each fixed \(x\in E_j\) this bound holds for all \(m\ge j\), and
+\(k_m\ge m\). Orbit norms of a contraction are nonincreasing, so
+\(A^nx\to0\) and \((A^*)^nx\to0\) on \(\bigcup_j E_j\).
+Uniform contractivity extends both convergences to all of \(H\).
+\end{proof}
+
+\section{Transitivity from the two marked copies}\label{sec:transitivity}
+
+The following variant of \cite[Theorem~7.3]{Badea} allows auxiliary
+blocks outside the two marked copies of \(E_{j-1}\) in \(E_j\).
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\begin{proposition}[Separation along the marked copies]\label{prop:marked-separation}
+\leavevmode\par\nobreak\smallskip\noindent
+Let \(E_j\) be increasing finite-dimensional subspaces with dense
+union in \(H\), and let \(t_j\) be a cyclic nilpotent on \(E_j\).
+
+\smallskip
+\noindent\textbf{\upshape Hypotheses.}
+\begin{enumerate}
+\item \textup{(Marked copies)}
+At each level the isometries \(J_{j,-},J_{j,+}:E_{j-1}\to E_j\)
+have orthogonal ranges, and
+\((J_{j,-}+J_{j,+})/\sqrt2\) is the inclusion of \(E_{j-1}\) into \(E_j\).
+
+\item \textup{(Reach)}
+If \(v,w\in E_j\) satisfy \(\norm v,\norm w\le2\) and
+\(\norm{\sqrt2J_{j,-}^*v},\norm{\sqrt2J_{j,+}^*w}\ge1/2\), then
+some \(U\in\ball(t_j)\) satisfies \(\Rea\langle Uv,w\rangle\ge\mu_j\),
+where \(\mu_j>0\).
+
+\item \textup{(Split)}
+For all \(U_-,U_+\in\ball(t_{j-1})\), some \(U\in\ball(t_j)\) satisfies
+\[
+ \norm{U-(J_{j,-}U_-J_{j,-}^*+J_{j,+}U_+J_{j,+}^*)}\le\gamma_j .
+\]
+Moreover \(\sum_{j>n}\gamma_j\le\mu_n/8\) for \(n\ge1\).
+
+\item \textup{(Polynomial transfer)}
+For a bounded operator \(A\) and operators \(R_m\) on \(H\), each
+\(U\in\ball(t_m)\) admits a polynomial \(q_{m,U}\) such that
+\[
+ \begin{gathered}
+ q_{m,U}(R_m)|_{E_m}=U,\qquad \norm{q_{m,U}(R_m)}\le1,\\
+ \norm{q_{m,U}(A)-q_{m,U}(R_m)}\le\min(1,\gamma_{m+1}).
+ \end{gathered}
+\]
+\end{enumerate}
+
+\smallskip
+\noindent\textbf{\upshape Conclusion.}
+Let \(\Pi_j\) be the orthogonal projection onto \(E_j\).
+If \(n\ge1\) and the unit vectors \(x,y\) satisfy
+\[
+ \max\{\norm{x-\Pi_{n-1}x},\norm{y-\Pi_{n-1}y}\}\le\tfrac18,
+\]
+then there is a polynomial \(q\) such that
+\[
+ \norm{q(A)}\le1,\qquad
+ \Rea\langle q(A)x,y\rangle\ge\mu_n/8.
+\]
+In particular \(A\) is transitive.
+\end{proposition}
+\end{minipage}\par\medskip
+
+\begin{proof}
+Fix \(x,y,n\) satisfying the projection bounds in the statement.
+For \(m\ge n\), put \(v=\Pi_mx\), \(w=\Pi_my\).
+From level \(j\) to level \(j-1\), the first and last old
+coordinate maps multiplied by \(\sqrt2\) recover each vector
+embedded from \(E_{j-1}\). For every \(z\in E_j\), orthogonality gives
+\[
+ \tfrac12\norm{\sqrt2J_{j,-}^*z}^2
+ +\tfrac12\norm{\sqrt2J_{j,+}^*z}^2\le\norm z^2.
+\]
+Choose independently and with equal probability between
+the first and last maps at each level, and let
+\(V_\omega:E_m\to E_n\) be the resulting composition.
+When \(m=n\), take the identity.
+
+The two mean square deviations of \(V_\omega v,V_\omega w\)
+from \(\Pi_{n-1}x,\Pi_{n-1}y\), respectively, are at most
+\(1/64\). Indeed, apply the preceding mean-square bound to
+the deviations at level \(m\), and use exact recovery of
+the embedded vectors. By Markov's inequality each deviation exceeds
+\(1/4\) with probability at most \((1/64)/(1/16)=1/4\). The union
+bound shows that at least half the paths have both deviations at most
+\(1/4\). For each such
+path the two outputs have norms at most \(5/4\), and their
+normalized first and last old components at level \(n\) have
+norms at least \(7/8-\sqrt2/4>1/2\), since
+\(\norm{\Pi_{n-1}x},\norm{\Pi_{n-1}y}\ge7/8\) and each normalized
+coordinate map has norm \(\sqrt2\) and recovers every embedded
+\(E_{n-1}\) vector.
+
+Use the separation property at stage \(n\) to choose
+\(U_\omega\in\ball(t_n)\) with real pairing at least \(\mu_n\)
+on those paths, and put \(U_\omega=0\) on the remaining paths.
+Then
+\[
+ X_m=\mathbb E_\omega V_\omega^*U_\omega V_\omega,\qquad
+ \Rea\langle X_m v,w\rangle\ge\mu_n/2 .
+\]
+For \(m>n\), let \(X_{m-1,-}\) and \(X_{m-1,+}\) be the
+lower-level averages conditional on the choice of the first and
+last old blocks, respectively, at level \(m\). If \(J_-\) and
+\(J_+\) are the isometric inclusions into those blocks, the
+normalized coordinate maps are \(\sqrt2 J_-^*\) and
+\(\sqrt2 J_+^*\). Thus
+\[
+ X_m=J_-X_{m-1,-}J_-^*+J_+X_{m-1,+}J_+^*.
+\]
+In particular the average is zero on the orthogonal complement
+of the two old end blocks. The same decomposition applies to
+each conditional average at the next lower level.
+At each such grouping a replacement of the lower averages
+by elements of the lower unit ball contributes at most the
+larger of the two replacement errors, because the end blocks
+are orthogonal. The splitting property then contributes
+at most \(\gamma_j\) at level \(j\). Induction from the leaf
+operators at level \(n\) gives \(U\in\ball(t_m)\) with
+\[
+ \norm{U-X_m}\le\sum_{j=n+1}^{m}\gamma_j .
+\]
+
+Apply the polynomial \(q_{m,U}\) to \(A\). Using its norm
+bound on \(R_m\) to estimate the effect of replacing \(v,w\)
+by \(x,y\) (the projected vectors have norm at most one), and using the transfer bound in the proposition, yields
+\[
+ \Rea\langle q_{m,U}(A)x,y\rangle
+ \ge\frac{\mu_n}{2}-\sum_{j=n+1}^{m+1}\gamma_j
+       -\norm{x-\Pi_mx}-\norm{y-\Pi_my}.
+\]
+The error sum is at most \(\mu_n/8\). Choose \(m\) large
+enough that the two projection errors have sum at most \(\mu_n/8\).
+The pairing is then at least \(\mu_n/4\), and
+\(\norm{q_{m,U}(A)}\le2\), so \(q=q_{m,U}/2\) gives the claimed
+bound. For each pair of unit vectors a suitable \(n\) exists by
+density. If \(M\) were a nontrivial closed invariant subspace,
+unit vectors \(x\in M\) and \(y\in M^\perp\) would satisfy
+\(\langle q(A)x,y\rangle=0\) for every polynomial \(q\), contradicting
+the positive pairing just proved.
+\end{proof}
+
+\subsection{Application to the prescribed-spectrum construction}
+\label{sec:apply-separation}
+
+Proposition~\ref{prop:extension} supplies the marked copies, Reach,
+and Split for the iteration. By \eqref{eq:gamma},
+\(\sum_{j>n}\gamma_j\le2^{-n-2}\mu_n\le\mu_n/8\) for \(n\ge1\),
+and \(\gamma_{m+1}\le1\).
+For \(U\in\ball(t_m)\), the retained polynomial \(q_{m,U}\)
+acts as \(U\) on \(E_m\) and has norm at most \(1\) on \(R_m\)
+by \eqref{eq:scalar-bounds} on all the later comparison blocks.
+Equations \eqref{eq:delta} and \eqref{eq:tail} give
+\[
+ \norm{q_{m,U}(A)-q_{m,U}(R_m)}
+ \le 2C_m\delta_{m+1}\le\gamma_{m+1}.
+\]
+These are the hypotheses of Proposition~\ref{prop:marked-separation}.
+
+\section{Applications}\label{sec:applications}
+
+\subsection{Halmos's third problem}
+
+Halmos asked whether a boundedly invertible Hilbert-space
+operator with a nontrivial closed invariant subspace must have
+an inverse with a nontrivial closed invariant subspace
+\cite[Problem~3]{Halmos}. The problem also admits a reduction to
+operators of conjugate bi-geometric form \cite{FHJZ}.
+
+\begin{corollary}\label{cor:halmos}
+Halmos's third problem has a negative answer. There exists a boundedly
+invertible operator \(T\) on \(H\) such that \(T\) has a nontrivial
+closed invariant subspace and \(T^{-1}\) is transitive.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:halmos}]
+By Theorem~\ref{thm:main} with \(K=[0,1]\), choose a transitive
+contraction \(A\) with \(\sigma(A)=[0,1]\).
+The construction in Appendix~\ref{app:directinterval} gives another
+way to obtain such an \(A\). Transitivity excludes any proper nonzero
+reducing subspace, and \(0\in\sigma(A)\) excludes unitarity on \(H\).
+Thus \(A\) is completely nonunitary. Its spectrum is connected and
+contains \(1\), so \(A\) belongs to the class \((\mathcal P)\) of
+Foia\c{s} and Pearcy \cite{FP}.
+
+Use the functions \(g=g_{E_\pi}\) and \(k\) in the proof of
+\cite[Corollary~5.3]{FP}. Here \(g\) maps \(\D\) onto the
+Carath\'eodory domain bounded by
+\(E_\pi=\{e^{it}:-\pi/2\le t\le\pi/2\}\) and an open Jordan arc
+in \(\D\), and \(k\) maps \(\D\) onto the bounded exterior domain
+\(\Omega\subset\C\setminus\overline{\D}\) of
+\cite[\S3 and Theorem~5.1]{FP}. Set \(h=(1/k)\circ g\) and \(T=h(A)\).
+Both \(h\) and \(1/h=k\circ g\) belong to \(H^\infty(\D)\).
+By multiplicativity of the calculus,
+\[
+ T(k\circ g)(A)=(k\circ g)(A)T=I.
+\]
+The lattice identities in \cite[Theorems~2.1 and~5.1(3)]{FP} give
+\[
+ \Lat(T^{-1})=\Lat(g(A))=\Lat(A)=\{\{0\},H\}.
+\]
+On the other hand, \cite[Corollary~5.3(3)]{FP} supplies a nonempty
+family of closed \(T\)-invariant subspaces disjoint from \(\Lat(A)\).
+Every member is therefore nontrivial. This gives the required \(T\).
+\end{proof}
+
+\begin{unnumberedremark}[Properties of the counterexample]
+The operator \(T\) in the proof is a contraction of class
+\((\mathrm{BCP})\) by \cite[Theorem~5.1(1)--(2)]{FP}.
+The invariant subspace \(M\) obtained in the proof of
+\cite[Corollary~5.3]{FP} satisfies
+\[
+ \dim(M\ominus TM)=\aleph_0 .
+\]
+Here \(TM\) is closed because \(T\) is boundedly invertible.
+Also, the contractive \(H^\infty\) calculus gives
+\(\norm{T^{-1}}\le\sup_{z\in\Omega}\abs z\).
+\end{unnumberedremark}
+
+\subsection{Singleton spectrum and accretive generators}
+
+Compare \cite[\S4, Remark~(5)]{FPSN}.
+
+\begin{corollary}\label{cor:accretive}
+There exists a bounded accretive quasinilpotent operator \(Q\)
+on \(H\) with \(\Lat(Q)=\{0,H\}\). Its exponential semigroup
+\((e^{-sQ})_{s\ge0}\) is norm continuous and contractive, with
+\(\norm{e^{-sQ}}=1\) for all \(s\ge0\). For every \(s>0\),
+\(e^{-sQ}\) is transitive with spectrum \(\{1\}\), and both
+\(e^{-sQ}x\to0\) and \(e^{-sQ^*}x\to0\) as \(s\to\infty\) for
+every \(x\in H\).
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:accretive}]
+Apply Theorem~\ref{thm:main} with \(K=\{1\}\) to obtain a transitive
+\(C_{00}\) contraction \(A\) with \(\sigma(A)=\{1\}\).
+Put \(Q=I-A\). Spectral mapping gives \(\sigma(Q)=\{0\}\),
+and \(\Lat(Q)=\Lat(A)\) since \(Q=I-A\) and \(A=I-Q\).
+For \(x\in H\), contractivity gives
+\[
+ \Rea\langle Qx,x\rangle
+ =\norm x^2-\Rea\langle Ax,x\rangle\ge0.
+\]
+As \(Q\) is bounded, \(s\mapsto e^{-sQ}\) is continuous in norm.
+For \(s\ge0\) the exponential series gives
+\[
+ \norm{e^{-sQ}}=e^{-s}\norm{e^{sA}}\le e^{-s}e^{s\norm A}\le1 .
+\]
+By spectral mapping \cite[Theorem~5.25]{BS},
+\(\sigma(e^{-sQ})=\{1\}\). Its spectral radius is \(1\), which
+gives equality in the norm bound.
+
+Fix \(s>0\) and set \(S_s=e^{-sQ}\).
+The logarithm with \(\log(1)=0\) satisfies
+\(\log(e^{-sz})=-sz\) near \(z=0\), so the holomorphic functional
+calculus gives \(\log S_s=-sQ\). Since \(S_s-I\) is quasinilpotent,
+the series
+\[
+ \log S_s=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}(S_s-I)^n
+\]
+converges in operator norm. Thus every closed \(S_s\)-invariant
+subspace is \(Q\)-invariant. The exponential series gives the
+reverse inclusion, so \(S_s\) is transitive.
+
+To prove strong convergence, fix \(x\in H\) and \(\epsilon>0\).
+Choose \(N\) so that \(\norm{A^n x}<\epsilon/2\) for all \(n>N\).
+The identity \(e^{-sQ}=e^{-s}e^{sA}\) and contractivity yield
+\[
+ \norm{e^{-sQ}x}\le
+ \left(e^{-s}\sum_{n=0}^{N}\frac{s^n}{n!}\right)\norm x
+ +\frac{\epsilon}{2}.
+\]
+The finite sum multiplied by \(e^{-s}\) tends to zero as
+\(s\to\infty\). Applying the same estimate to \(A^*\), whose
+powers also converge strongly to zero, gives \(e^{-sQ^*}x\to0\).
+\end{proof}
+
+\subsection{A contractive realization on a half-annulus}
+
+\begin{proposition}\label{prop:annulus}
+For every \(0<\rho<1\) there is an invertible operator \(A\)
+with
+\[
+ \sigma(A)=\{z\in\C:\rho\le\abs z\le1,\ \Rea z\ge0\},
+ \qquad \norm A\le1,\qquad \norm{\rho A^{-1}}\le1 .
+\]
+Both \(A\) and \(A^{-1}\) are transitive. For every integer
+\(j\) with \(\abs j\ge2\), \(A^j\) has a nontrivial closed
+invariant subspace.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:annulus}]
+Write \(K_\rho=\{z:\rho\le\abs z\le1,\ \Rea z\ge0\}\).
+We refine the construction of Theorem~\ref{thm:main} to preserve
+a lower bound of \(\rho\) as well as the upper norm bound of \(1\).
+
+\emph{The lower bound.}
+Use the fixed center \(a=i(1+\rho)/2\) and \(L_m=K_\rho\).
+For \(b=a-\beta\) with \(\beta>0\), and \(z\in K_\rho\),
+\[
+ \abs{z-b}^2=\beta^2+\abs{z-a}^2+2\beta\Rea z .
+\]
+Thus \(a\) is the unique nearest point to \(b\), and
+\((a-b)/(z-b)\) peaks at \(a\). Its pole lies in the unbounded
+component of \(\C\setminus K_\rho\) by the leftward ray from \(b\).
+At stage \(m\), choose \(\epsilon_m>0\) small enough that
+\[
+ P_m=\{z:\rho+\epsilon_m\le\abs z\le1-\epsilon_m,\ \Rea z\ge0\}
+\]
+contains \(a\) and satisfies \eqref{eq:geometry-bounds}.
+This is possible by moving points radially by at most \(\epsilon_m\).
+Since \(P_m\subseteq K_\rho\), the scalar bounds in the proof of
+Proposition~\ref{prop:extension} hold on \(P_m\), including
+the bound for \(f_U\). Choose this \(P_m\) before Step~2.
+The normal block \(D_m\) has \(\sigma(D_m)\subseteq P_m\), so
+\(\norm{D_m x}\ge(\rho+\epsilon_m)\norm x\).
+
+For a finite block \(X\), put \(s(X)=\min_{\norm{x}=1}\norm{Xx}\).
+We have \(s(A_0)=\abs a>\rho\).
+If \(s(A_m)>\rho\), impose the additional bound
+\[
+ \delta_{m+1}<\min\{s(A_m)-\rho,\epsilon_m\}.
+\]
+The comparison block \((A_m\oplus D_m)^{\oplus D}\) has lower bound
+\(\min\{s(A_m),\rho+\epsilon_m\}\), so
+Proposition~\ref{prop:extension}(2) gives \(s(A_{m+1})>\rho\).
+This decrease of \(\delta_{m+1}\) is made before Step~2 of the
+extension, and the smaller tolerance still satisfies \eqref{eq:delta}.
+By construction each \(R_m\) is bounded below by \(\rho\) on
+every finite restriction, and hence on \(H\).
+The limit \(A\) satisfies \(\norm{Ax}\ge\rho\norm{x}\).
+Propositions~\ref{prop:limit} and~\ref{prop:marked-separation},
+with the verification in Section~\ref{sec:apply-separation},
+give \(\sigma(A)=K_\rho\), \(\norm A\le1\), and transitivity.
+Since \(0\notin K_\rho\), \(A\) is invertible and \(B=\rho A^{-1}\)
+is a contraction.
+
+\emph{Transitivity of the inverse.}
+The map \(z\mapsto\rho/z\) carries \(K_\rho\) onto itself, so
+\(\sigma(B)=K_\rho\). The negative real ray connects \(0\) to
+infinity in the resolvent set of \(B\). If \(M\) is a closed
+\(B\)-invariant subspace, then for \(x\in M\) and \(y\in M^\perp\),
+the function \(\langle(zI-B)^{-1}x,y\rangle\) vanishes for
+large \(\abs z\) by the Neumann series and hence at \(z=0\)
+by analytic continuation. Thus \(B^{-1}M\subseteq M\).
+Since \(A=\rho B^{-1}\) is transitive, \(M\) is trivial.
+Consequently \(B\) and \(A^{-1}\) are transitive.
+
+\emph{Higher positive and negative powers.}
+For \(k\ge2\), the \(k\)-th powers of the points on the outer
+semicircle of \(K_\rho\) cover \(\T\).
+By spectral mapping, both \(A^k\) and \(B^k\) are contractions
+whose spectra contain \(\T\). The Brown--Chevreau--Pearcy theorem
+\cite[Corollary~1.2]{BCP} gives a nontrivial closed invariant
+subspace for each. Since \(B^k=\rho^k A^{-k}\), the same conclusion
+holds for \(A^{-k}\).
+\end{proof}
+
+\begin{remark}\label{rem:sector}
+Replacing \(K_\rho\) by the annular sector
+\(K_{\rho,k}=\{z\in\C:\rho\le\abs z\le1,\ 0\le\arg z\le 2\pi/k\}\)
+for any integer \(k\ge2\), with fixed peak point \(a=(1+\rho)/2\)
+and exterior pole \(b=a-i\beta\) (\(\beta>0\)), yields by the same
+argument an invertible contraction \(A\) with \(\sigma(A)=K_{\rho,k}\),
+\(\norm{\rho A^{-1}}\le1\), and \(A,A^{-1}\) both transitive.
+Put \(B=\rho A^{-1}\). To see transitivity of \(B\), note that
+\(\sigma(B)=\{\rho/z:z\in K_{\rho,k}\}\) lies in the closed lower
+half-plane, away from zero. The positive imaginary ray joins zero
+to infinity in its resolvent set. The same resolvent argument as in
+Proposition~\ref{prop:annulus} therefore applies.
+The outer arc of \(K_{\rho,k}\) and
+the image of its inner arc under \(z\mapsto\rho/z\) are unit
+circle arcs of length \(2\pi/k\). For each integer \(j\ge k\),
+their \(j\)-th powers cover \(\T\), so the contractions \(A^j\)
+and \(B^j\) have spectra containing \(\T\). By
+\cite[Corollary~1.2]{BCP} both have nontrivial closed invariant
+subspaces. Since \(B^j=\rho^j A^{-j}\), the same conclusion
+holds for \(A^{-j}\).
+\end{remark}
+
+\section{Limitations of homogeneous ampliations}
+\label{sec:homogeneous-obstruction}
+
+Badea proves that fast towers have quasinilpotent limits
+\cite[Theorem~8.3]{Badea}. We show the same for the schedule of
+\cite[\S4]{Claude}; compare also \cite{CCFH}.
+
+Write \(t_n\) for the cyclic nilpotent at level \(n\), \(d_n\) for
+its dimension, \(\widehat t_n\) for its homogeneous ampliation, and
+\(Q=\lim_n\widehat t_n\) for the norm limit.
+
+\begin{proposition}\label{prop:homogeneous-spectrum}
+Every homogeneous tower starting at \(t_0=0\) and satisfying the perturbation schedule of \cite[\S4]{Claude}
+has \(\sigma(Q)=\{0\}\).
+\end{proposition}
+
+\begin{proof}
+The tower starts with \(t_0=0\) on a one-dimensional space.
+The schedule has \(\tau_{n+1}\le\tau_n/2\) and
+\(24L(t_n)\tau_{n+1}\le2^{-n-3}\), where for a cyclic nilpotent
+\(t\) of index \(d\) and \(U=\sum_{j=0}^{d-3}c_j(U)t^{j+2}\)
+\[
+ L(t)=\max\left(1,\sup_{U\in\ball(t)}\sum_{j=0}^{d-3}(j+1)\abs{c_j(U)}\right).
+\]
+In particular, \(\tau_1\le1/192\). Since \(\widehat t_0=0\),
+telescoping the increments bounds \(\norm{\widehat t_n}\) and
+\(\norm Q\) by \(\sum_{j\ge1}\tau_j\le2\tau_1\le1/96\).
+Put \(s=1/96\). For \(n\ge1\), write
+\(d=d_n\), \(b=\norm{t_n^{d-1}}>0\), and \(c_n=2^{-n-2}/24\).
+Applying the definition of \(L(t_n)\) to \(t_n^{d-1}/b\)
+gives \(L(t_n)\ge(d-2)/b\). Hence
+\[
+ \Delta_n:=\norm{Q-\widehat t_n}
+ \le2\tau_{n+1}
+ \le\frac{c_n b}{d-2}.
+\]
+Telescoping the difference of powers and using \(d\ge3\) gives
+\begin{align*}
+ \norm{Q^{d-1}}
+ &\ge b-(d-1)s^{d-2}\Delta_n\ge b/2,\\
+ \norm{Q^d}
+ &\le d s^{d-1}\Delta_n
+ \le6c_n s^{d-1}\norm{Q^{d-1}}
+ \le s^{d-1}\norm{Q^{d-1}} .
+\end{align*}
+As \(d_n\to\infty\), taking \(d_n\)-th roots and applying the
+spectral radius formula gives \(r(Q)\le s r(Q)\), so \(r(Q)=0\).
+\end{proof}
+
+The schedule is essential here. For comparison, norm limits of nilpotents need not be
+quasinilpotent. A diagonal self-adjoint operator with entries dense
+in \([0,1]\), each repeated infinitely often, has spectrum and
+essential spectrum both equal to \([0,1]\), and coordinate
+projections give quasitriangularity for the operator and its
+adjoint. By \cite[Theorem~2.7]{AFV} it is therefore a norm limit
+of nilpotents.
+
+If \(f\) is holomorphic near zero and \(f(Q)\) is invertible, then
+\(\sigma(f(Q))=\{f(0)\}\). Hence zero is in the unbounded component
+of the resolvent, and Sarason's criterion gives
+\(\Lat(f(Q))=\Lat(f(Q)^{-1})\) \cite[Proposition~1]{DFP}.
+The trace on the homogeneous ampliation algebra also constrains
+equivalent Hilbert norms. An operator \(X\) is called normaloid if
+\(\norm X=r(X)\).
+
+\begin{proposition}\label{prop:homogeneous-metric}
+If \(f\) is holomorphic near zero and \(f(Q)\) is nonscalar,
+no bounded similarity makes \(f(Q)\) normaloid.
+\end{proposition}
+
+\begin{proof}
+If \(f(0)=0\), spectral mapping gives radius zero, and every
+operator similar to \(f(Q)\) has positive norm. Otherwise
+replace \(f\) by \(f/f(0)\) and assume \(f(0)=1\).
+Put \(X=f(Q)\) and \(X_n=f(t_n)\). The ampliations
+\(\widehat X_n\) converge in norm to \(X\), by the resolvent
+formula for the holomorphic functional calculus on a small
+fixed circle about zero.
+
+Let \(\mathcal A\) be the norm closure of the increasing union
+of homogeneous matrix ampliation algebras. Their normalized
+traces are compatible and define a trace \(\operatorname{tr}\)
+on \(\mathcal A\). The partial normalized traces onto the level
+algebras define positive contractions on \(\mathcal A\).
+They preserve \(\operatorname{tr}\) and converge pointwise in norm
+to the identity since they fix each earlier level. A positive
+element of trace zero is sent to zero at every level, by
+faithfulness of the normalized matrix trace, and is therefore zero.
+Thus \(\operatorname{tr}\) is faithful.
+
+Since \(r(X)=1\), similarity to a normaloid operator would
+give \(X^*GX\le G\) for a positive operator \(G\) satisfying
+\(0<mI\le G\le MI\). Let \(G_n\) be the compression of \(G\) to
+the level-\(n\) space. That space reduces \(\widehat X_n\), so
+\[
+ X_n^*G_nX_n\le G_n+\epsilon_n I,\qquad
+ \epsilon_n=M\bigl(\norm X+\norm{\widehat X_n}\bigr)
+                  \norm{X-\widehat X_n}\longrightarrow0.
+\]
+Consequently \(Y_n=G_n^{1/2}X_nG_n^{-1/2}\) has
+\(\norm{Y_n}^2\le1+\epsilon_n/m\). Each \(X_n\) has normalized
+trace \(1\), since \(t_n\) is nilpotent and \(f(0)=1\). By cyclicity
+of the trace, \(\operatorname{tr}_n(Y_n)=\operatorname{tr}_n(X_n)=1\),
+so \(Y_n-I\) is orthogonal to \(I\) in the normalized Hilbert--Schmidt
+inner product; together with \(mI\le G_n\le MI\) this gives
+\[
+ \norm{Y_n}^2
+ \ge 1+\norm{Y_n-I}_{2,\operatorname{tr}_n}^2
+ \ge 1+\frac{m}{M}\norm{X_n-I}_{2,\operatorname{tr}_n}^2 .
+\]
+The last squared norm converges to
+\(\operatorname{tr}((X-I)^*(X-I))>0\) by norm convergence,
+faithfulness, and \(X\ne I\). This contradicts the upper bound.
+\end{proof}
+
+\section{Concluding remarks and open questions}\label{sec:remarks}
+
+\subsection{Other Sz.-Nagy--Foia\c{s} classes}
+\leavevmode\par\nobreak\smallskip
+\noindent\textbf{Open question.}
+Does there exist a transitive contraction of class \(C_{10}\)
+(or, by taking adjoints, \(C_{01}\))? If so, which continua in
+\(\overline{\D}\) can occur as its spectrum?
+
+For a transitive contraction \(T\), the subspace
+\(\{x\in H:T^nx\to0\}\) is closed and \(T\)-invariant, so it is
+either \(H\) or \(\{0\}\). Applying the same argument to \(T^*\)
+shows that \(T\) belongs to one of the four pure classes
+\(C_{00},C_{11},C_{10},C_{01}\).
+
+A contraction of class \(C_{11}\) is quasisimilar to a unitary
+operator \(U\) by the theorem of Sz.-Nagy and Foia\c{s}
+(see \cite[Proposition~1.3]{BK}). Write \(XT=UX\) and \(TY=YU\) for the two
+quasi-affinities. If \(U\) is scalar, injectivity of \(X\) makes
+\(T\) scalar. Otherwise take a nonzero proper spectral subspace
+\(M_1\) of \(U\). It is hyperinvariant for \(U\), and \(XY\)
+commutes with \(U\), so \(XYM_1\subseteq M_1\). It follows that
+\(\overline{YM_1}\) is nonzero and \(T\)-invariant. Its image
+under \(X\) lies in \(M_1\), so the dense range of \(X\) ensures
+that \(\overline{YM_1}\ne H\). Thus transitivity rules out \(C_{11}\).
+
+\begin{samepage}
+For a transitive contraction \(T\in C_{10}\), the quasi-affinity
+\[
+ X=\Bigl(\operatorname{s-lim}_{n\to\infty}(T^*)^nT^n\Bigr)^{1/2}
+\]
+satisfies \(XT=VX\) for an isometry \(V\). This isometry must be
+a nonscalar unitary. If its range were proper, then the nonzero
+closed invariant subspace \(\overline{\operatorname{ran}T}\)
+would lie in the proper closed subspace
+\(X^{-1}(\operatorname{ran}V)\). A scalar \(V\) would make \(T\)
+scalar by injectivity of \(X\).
+\end{samepage}
+
+\subsection{The norm closure of transitive contractions}
+\leavevmode\par\nobreak\smallskip\noindent
+Let \(\mathcal T_1\subset\mathcal B(H)\) be the set of transitive
+contractions. Every member of \(\overline{\mathcal T_1}\) is
+biquasitriangular and has connected spectrum and connected Fredholm
+essential spectrum. Indeed, every semi-Fredholm translate of a
+transitive operator is invertible, because it is injective and has
+dense, closed range. The index characterization gives
+biquasitriangularity, which is closed in norm \cite[\S1]{AFV}.
+Connectedness of both spectra passes to the limit by continuity
+of Riesz projections in \(\mathcal B(H)\) and the Calkin algebra
+\cite[Lemma~2.6]{AFV}.
+
+\medskip
+\noindent\textbf{A limit with spectrum \(\T\).}
+By Theorem~\ref{thm:main}, choose \(A\in\mathcal T_1\) with
+\(\sigma(A)=\{z\in\T:\Rea z\ge0\}\). For \(\epsilon>0\), set
+\[
+ A_\epsilon=\frac{A^2+2\epsilon A}{1+2\epsilon},
+ \qquad
+ S_\epsilon=(A+\epsilon I)^2
+           =(1+2\epsilon)A_\epsilon+\epsilon^2 I .
+\]
+The triangle inequality gives \(\norm{A_\epsilon}\le1\).
+Since \(\sigma(A+\epsilon I)\) lies in the open right half-plane,
+\(\sigma(S_\epsilon)\) avoids \((-\infty,0]\). Choose a closed
+annular sector in the slit plane with \(\sigma(S_\epsilon)\)
+in its interior.
+
+The sector has connected complement, so Runge's theorem gives
+polynomials converging uniformly to the principal square root
+on it. The Cauchy integral on the sector boundary gives convergence
+in operator norm when these polynomials are evaluated at \(S_\epsilon\).
+By the composition rule for the holomorphic functional calculus
+the limit is \(A+\epsilon I\), since the principal square root
+inverts squaring on the open right half-plane.
+
+Every closed \(A_\epsilon\)-invariant subspace is therefore
+invariant under \(S_\epsilon\), \(A+\epsilon I\), and \(A\).
+It follows that \(A_\epsilon\in\mathcal T_1\). As
+\(\epsilon\downarrow0\), \(A_\epsilon\to A^2\) in norm, and
+spectral mapping gives \(\sigma(A^2)=\T\). By
+\cite[Corollary~1.2]{BCP}, \(A^2\) has a nontrivial closed invariant
+subspace. Hence \(A^2\in\overline{\mathcal T_1}\setminus\mathcal T_1\),
+and \(\mathcal T_1\) is not norm closed.
+
+\medskip
+\noindent\textbf{Open question.}
+Which contractions belong to \(\overline{\mathcal T_1}\)?
+
+\appendix
+
+\section{Proof of the finite-block lemma}\label{app:finite}
+
+The coupling is Claude's \cite[Lemma~3.2]{Claude}.
+We use Badea's coefficient-by-coefficient choice of multipliers
+\cite[Lemma~4.1]{Badea} and explain how the congruence enters the
+nilpotency identity \cite[Lemma~5.2]{Badea}.
+Write \(d=\dim E\). For \(U=t^2p(t)\in\ball(t)\), use the
+representative \(p\) of degree at most \(d-3\), writing
+\(p(z)=\sum_i c_i z^i\). Take \(p=0\) if \(d\le2\).
+The definition in Section~\ref{sec:homogeneous-obstruction} gives
+\(\sum_i(i+1)\abs{c_i}\le L(t)\).
+
+\begin{proof}[The strict-contraction case of Lemma~\ref{lem:coupling}]
+Fix a cyclic vector \(a\) for \(t\), and take the given
+\(0<\tau\le1-\|t\|\). We first construct scalars
+\(u_0,\ldots,u_{D-1}\) for a number \(D\ge2d+1\) such that
+\begin{equation}\label{eq:app-multipliers}
+ \begin{gathered}
+  u_0=-1,\qquad u_{D-1}=1,\qquad \abs{u_j}\le\tau\quad(0<j<D-1),\\
+  \prod_{j=0}^{D-1}(1-u_j z)\equiv 1\pmod{z^d}.
+ \end{gathered}
+\end{equation}
+Start with \(P(z)=1-z^2\). At degree \(k\), for \(2\le k<d\),
+write \(P(z)\equiv1+c z^k\pmod{z^{k+1}}\). If \(c\ne0\), take
+an integer \(M\ge |c|\tau^{-k}\) and multiply \(P\) by
+\((1-(c/M)z^k)^M\). This factor cancels the coefficient of \(z^k\)
+and leaves the lower coefficients fixed. The factor
+\(1-(c/M)z^k\) splits into \(k\) factors \(1-u z\) with
+\(u^k=c/M\), so \(|u|\le\tau\). When \(c=0\) no factor is
+needed. The resulting product gives \eqref{eq:app-multipliers}
+after adding zero multipliers if necessary to reach \(D\ge2d+1\).
+
+\medskip
+\noindent\textit{The coupled block.}
+On \(E^D\), write \([b]_j\) for \(b\in E\) placed in slot \(j\).
+Define \(X=t^{\oplus D}\) and \(Y\) by
+\[
+ (Yv)_j=u_j t v_j+\tau v_{j-1},\qquad v_{-1}=0 .
+\]
+Then \(X^d=0\) and \(XY=YX\).
+For \(0\le j<D\), the factor \(Y-u_j X\) sends the subspace supported in
+slots \(j,\ldots,D-1\) into the subspace supported in slots
+\(j+1,\ldots,D-1\). Multiplying the commuting factors gives zero.
+If \(\prod_{j}(1-u_j z)=1+\sum_{k=1}^D b_k z^k\), expansion
+of the zero product gives
+\[
+ Y^D=-\sum_{k=1}^{d-1} b_k X^k Y^{D-k}.
+\]
+The congruence cancels precisely the terms below the nilpotency
+index of \(X\), which gives \(Y^D=0\).
+
+Set \(g_{ij}=X^iY^j[a]_0\), for \(0\le i<d\) and \(0\le j<D\).
+Their span is \(X\)- and \(Y\)-invariant and contains slot zero.
+It contains the next slot whenever it contains slot \(j<D-1\),
+since \((Y-u_jX)[b]_j=\tau[b]_{j+1}\).
+The \(dD\) vectors thus form a basis. Conversely, if \(Y^D=0\),
+applying the last identity to \([a]_0\) gives
+\(\sum_{k=1}^{d-1} b_k g_{k,D-k}=0\). The basis property forces
+all these coefficients to vanish, which recovers the congruence.
+Define \(R\) on this basis
+by \(Rg_{d-1,j}=g_{0,j+1}\) (with \(g_{0,D}=0\)) and
+\(Rg_{ij}=0\) if \(i<d-1\). Choose \(\epsilon>0\) so that
+\(\epsilon\|R\|\le\tau\), and put \(B=X+\epsilon R\).
+In the \(g_{ij}\) basis this operator runs through each column and then
+advances to the first vector of the next column with coefficient
+\(\epsilon\). In particular \(B\) is cyclic nilpotent of index \(N=dD\),
+\(\|B-X\|\le\tau\), \(\|B\|\le1\), and \(B^d=\epsilon Y\).
+Indeed, on each \(g_{ij}\) the \(d\) steps contain exactly one
+advance of the column, giving \(B^dg_{ij}=\epsilon g_{i,j+1}\)
+(with zero for \(j=D-1\)), which equals \(\epsilon Yg_{ij}\).
+
+\medskip
+\noindent\textit{Reach.}
+The first slot of \(Y^dv\) is zero for every \(v\), and \(Y^d\)
+vanishes on the last slot. This follows from the diagonal actions
+\(-t\) and \(t\), respectively, at the two ends of the block.
+The same statements hold for \(B^{d^2}\).
+For a vector \(v\) whose first slot is nonzero, its first nonzero
+coordinate in the cyclic basis of \(B\) occurs at a power \(k<d^2\),
+because \(v\notin\operatorname{ran} B^{d^2}\). In the cyclic basis
+one can write \(v=B^k p(B)[a]_0\) with \(p(0)\ne0\). The nilpotence of
+\(B\) gives \(p(B)\) a polynomial inverse, hence
+\[
+ \{B^2 h(B)v:h\in\C[z]\}=\operatorname{ran}B^{k+2}.
+\]
+For a cyclic nilpotent of index \(N\), the cyclic basis gives
+\(\ker B^{d^2}=\operatorname{ran} B^{N-d^2}\).
+Since \(N-d^2\ge d^2+1\), the range of \(B^{k+2}\) contains
+the entire last slot. For \(w\) with nonzero last component there
+is an operator in \(B^2\C[B]\) sending \(v\) to the last-slot
+projection of \(w\). Its pairing with \(w\) is positive, and scaling
+the operator into the unit ball keeps the pairing positive.
+On the compact set of pairs in the Reach test, the function
+\[
+ (v,w)\longmapsto
+ \max_{U\in\ball(B)}\Rea\langle Uv,w\rangle
+\]
+is continuous because the functions in the maximum are uniformly
+Lipschitz on pairs of vectors with norms at most \(2\). Its minimum on
+that set is strictly positive.
+
+\medskip
+\noindent\textit{Split.}
+Let \(P_-\) and \(P_+\) be the first- and last-slot projections and set
+\(Z=X(P_+-P_-)\). Then \(Z^2\pm XZ=2X^2P_\pm\).
+The bounds \(\|Y-Z\|\le2\tau\), \(\|Y\|\le2\), \(\|Z\|\le1\),
+\(\|B\|\le1\), and \(\|B-X\|\le\tau\) (using \(BY-XZ=B(Y-Z)+(B-X)Z\))
+give
+\[
+ \|Y^2-Z^2\|\le6\tau,\qquad \|BY-XZ\|\le3\tau .
+\]
+The operators \(W_\pm=\tfrac12(Y^2\pm BY)\) lie in \(B^2\C[B]\)
+because \(Y=\epsilon^{-1}B^d\) and \(d\ge1\), so the two terms have
+powers \(2d\) and \(d+1\), both at least two. Moreover,
+\(\|W_\pm-X^2P_\pm\|\le9\tau/2\).
+Given \(U_\pm=t^2p_\pm(t)\in\ball(t)\), set
+\[
+ G_0=p_-(B)W_-+p_+(B)W_+,\qquad
+ C=p_-(X)X^2P_-+p_+(X)X^2P_+ .
+\]
+The operator \(C\) has \(U_\pm\) on the two indicated slots and vanishes
+elsewhere, so \(\|C\|\le1\).
+The coefficient bounds on \(p_\pm\) give
+\(\|p_\pm(B)\|\le L(t)\) and
+\(\|p_\pm(B)-p_\pm(X)\|\le L(t)\tau\), the latter by telescoping powers.
+Consequently
+\[
+ \|G_0-C\|
+ \le 2L(t)(9\tau/2+\tau)\le12L(t)\tau .
+\]
+The normalization \(G=G_0/(1+12L(t)\tau)\) gives \(G\in\ball(B)\)
+and \(\|G-C\|\le24L(t)\tau\), completing the proof.
+\end{proof}
+
+\section{An elementary Runge-free construction for \texorpdfstring{\([0,1]\)}{[0,1]}}
+\label{app:directinterval}
+
+For \(K=[0,1]\) all finite stages can be taken cyclic nilpotent,
+avoiding Lemma~\ref{lem:path} and Runge's theorem.
+
+\begin{proposition}\label{prop:interval}
+There is a transitive contraction \(A\) of class \(C_{00}\)
+with \(\sigma(A)=[0,1]\). It has a realization on an increasing
+sequence of finite-dimensional spaces in which each stage is
+cyclic nilpotent and new orthogonal unit vectors \(u_j\) satisfy
+\(\norm{(I-A)u_j}\to0\).
+\end{proposition}
+
+\begin{proof}
+\emph{Polynomial lifts on the interval.}
+Let \(t\) be cyclic nilpotent of index \(d\). For \(U\in\ball(t)\)
+let \(p_U\in z^2\C[z]\) of degree less than \(d\) represent \(U\).
+Its coefficients are uniformly bounded, since the coefficient
+map is linear on a finite-dimensional space and \(\ball(t)\)
+is compact. For any \(a>0\), the family
+\[
+ q_U(z)=p_U(z)(1-z^d)^N
+\]
+has \(\sup_{[0,1]}\abs{q_U}\le a\) for a sufficiently large common
+\(N\), and \(q_U(t)=U\). Indeed, \(\abs{p_U(x)}\le Cx^2\) with \(C\)
+independent of \(U\), and the maximum of \(x^2 e^{-Nx^d}\) on
+\([0,1]\) tends to zero. The zero family suffices if \(d\le2\).
+The new degrees and coefficients are uniformly bounded.
+
+\smallskip\noindent
+\emph{One finite extension.}
+Suppose \(t\) is a strict cyclic nilpotent contraction on \(E\).
+Prescribe a perturbation budget \(\delta>0\), a splitting budget
+\(\gamma>0\), and a finite list of earlier polynomial families
+with uniformly bounded coefficients and degrees and scalar suprema
+on \([0,1]\) at most \(1/4\).
+Apply Lemma~\ref{lem:coupling} with
+\(\tau<\min(\delta/2,(1-\norm t)/2)\) and splitting error
+\(\gamma/2\). It gives \(B\) on \(E^{\oplus D}\), a strict
+contraction, with Reach margin \(\mu_B>0\). Set
+\(e=\min(1,\mu_B/16,\gamma/4)\).
+Using the lifts just described for \(B\), choose a family \(f_U\)
+with scalar supremum at most \(e/4\).
+
+Apply Lemma~\ref{lem:aux} to take
+\(W=r f_\alpha(J_\ell)\) on a space \(F\) with \(\alpha\) so small
+that \(b(\alpha)\) is within a prescribed bound,
+\(\norm{f_U(W)}\le e/2\) for all \(U\in\ball(B)\), and
+\(\norm{p(W)}\le1\) for every polynomial \(p\) in the earlier families.
+The estimates follow from \eqref{eq:auxbound} and uniform coefficient
+bounds. The remaining parameters of \(W\) are chosen so that
+\(\norm{(I-W)u}\) is within the prescribed witness tolerance for some
+unit vector \(u\in F\).
+
+Fix cyclic vectors \(v_B,v_W\), and let \(\ell_B\) extract the last
+coordinate in the cyclic basis generated by \(v_B\).
+On \(E^{\oplus D}\oplus F\) set
+\[
+ S=B\oplus W+L,\qquad L(x,y)=(0,\theta\ell_B(x)v_W),
+\]
+with \(\theta\ne0\). The orbit of \((v_B,0)\) through the cyclic
+basis of \(B\) continues through the cyclic basis of \(W\)
+multiplied by \(\theta\), then becomes zero. Thus \(S\) is
+cyclic nilpotent. Choose \(\theta\) so small that \(\norm S<1\),
+\(\norm L\le\delta/2\), and \(C_1(f_U)\norm L\le e/2\) uniformly
+over \(U\). By \eqref{eq:lipschitz},
+\[
+ \norm{f_U(S)-(U\oplus0)}\le e,\qquad
+ G_U=\frac{f_U(S)}{1+e}\in\ball(S),\qquad
+ \norm{G_U-(U\oplus0)}\le2e.
+\]
+In testing Reach for \(S\), projection to \(E^{\oplus D}\)
+keeps the two endpoint tests and permits use of Reach for \(B\).
+Passing to \(f_U(S)\) costs at most \(4e\) in the pairing, and
+division by \(1+e\le2\) gives a uniform margin at least
+\((\mu_B-4e)/2\ge3\mu_B/8>0\).
+For Split, use Split for \(B\) and then the approximation by \(G_U\);
+the total cost is at most \(\gamma/2+2e\le\gamma\).
+On \(F\), \(S\) acts as \(W\), so the witness error is unchanged.
+Finally \(\norm{S-(t^{\oplus D}\oplus W)}\le\delta\).
+
+\smallskip\noindent
+\emph{Iteration and limit.}
+Start with \(S_0=0\) on \(E_0=\C\). At stage \(m\), retain the
+lift family \(q_{m,U}\) on \(\ball(S_m)\) with scalar supremum
+at most \(1/4\), and choose \(C_m\ge1\) bounding its constants
+\(C_1(q_{m,U})\). Let \(d_m=\dim E_m\) and take
+\[
+ M_m=\max\left(2^{m+1},\sum_{k=0}^{d_m-1}2^{m(k+1)}\right).
+\]
+With \(\delta_0=1\) and \(\mu_j\) the Reach margin at level \(j\),
+use positive budgets with
+\[
+ \gamma_{m+1}\le2^{-m-3}\min(1,\mu_1,\ldots,\mu_m),\qquad
+ \delta_{m+1}\le\min\left(
+ \frac{\delta_m}{2},\frac{\gamma_{m+1}}{2C_m},
+ \frac{1}{4M_m},\frac{2^{-m-2}}{d_m}\right).
+\]
+At \(m=0\) the first minimum is \(1\).
+Use the extension with these budgets, all retained families, thickness
+\(b(\alpha_{m+1})\le2^{-m-3}\), and witness error \(2^{-m-1}\).
+It gives \(S_{m+1}\) on \(E_m^{\oplus D_{m+1}}\oplus F_{m+1}\)
+with auxiliary block \(W_{m+1}\) on \(F_{m+1}\).
+Embed \(E_m\) by putting \(x/\sqrt2\) in the first and last
+old slots and zero elsewhere.
+
+On the completion \(H\) of the union, let \(R_m\) act as \(S_m\)
+on \(E_m\). At each later level \(E_{j+1}\), extend its action \(X\)
+on \(E_j\) to \(X^{\oplus D_{j+1}}\oplus W_{j+1}\).
+The embeddings intertwine both the actions and their adjoints.
+The resulting contractions \(R_m\) reduce each \(E_j\) for \(j\ge m\).
+The difference \(R_{m+1}-R_m\) is copied on old blocks and is zero
+on later auxiliary summands, so its norm is at most \(\delta_{m+1}\).
+Thus \(R_m\) converges in norm to a contraction \(A\) and
+\(\norm{A-R_m}\le2\delta_{m+1}\).
+
+For every \(U\in\ball(S_m)\), the operator \(q_{m,U}(R_m)\)
+restricts to \(U\) on \(E_m\). It has norm at most \(1\) because
+every later auxiliary block was chosen to satisfy this bound for
+all earlier families. Also
+\(\norm{q_{m,U}(A)-q_{m,U}(R_m)}\le2C_m\delta_{m+1}\le\gamma_{m+1}\).
+These are the transfer bounds in Proposition~\ref{prop:marked-separation}.
+The two marked isometries are the inclusions into the first and last
+old slots. Their adjoints vanish on \(F_j\), and the preceding
+construction gives Reach and Split with the required error sum.
+The proposition gives transitivity.
+
+Likewise, since \(R_m^{d_m}\) and \((R_m^*)^{d_m}\) vanish on
+\(E_m\), telescoping powers gives for \(x\in E_m\)
+\[
+ \max\bigl(\norm{A^{d_m}x},\norm{(A^*)^{d_m}x}\bigr)
+ \le 2d_m\delta_{m+1}\norm x\le 2^{-m-1}\norm x .
+\]
+The dimensions tend to infinity. By density and the monotonicity
+of orbit norms under a contraction, this proves \(A\in C_{00}\).
+
+\smallskip\noindent
+\emph{Spectrum.}
+The witnesses \(u_j\in F_j\) are orthogonal to the earlier spaces and
+obey \(\norm{(I-A)u_j}\le2^{-j}+2\delta_{j+1}\).
+Hence \(1\) lies in the approximate point spectrum of \(A\). Each \(R_m\) has \(0\) in its
+spectrum by its nilpotent restriction to the nonzero reducing space
+\(E_m\), so \(0\in\sigma(A)\) by norm convergence (since the set of
+invertible operators is norm open).
+
+For \(\dist(\lambda,[0,1])\ge2^{-m}\), the nilpotent geometric
+sum gives \(\norm{(\lambda I-S_m)^{-1}}\le M_m\).
+By \eqref{eq:strip}, for \(j>m\) the set
+\(r_j f_{\alpha_j}(\overline{\D})\) has distance at least
+\(2^{-m-1}\) from \(\lambda\). Apply the disc-algebra calculus
+in Lemma~\ref{lem:aux} to
+\(z\mapsto(\lambda-r_j f_{\alpha_j}(z))^{-1}\);
+it gives \(\norm{(\lambda I-W_j)^{-1}}\le2^{m+1}\).
+The finite restrictions of \(R_m\) therefore have compatible
+inverses for \(\lambda I-R_m\) with common bound \(M_m\).
+They extend to a bounded inverse on \(H\). Since
+\(M_m\norm{A-R_m}\le1/2\), the Neumann series gives
+\(\lambda\notin\sigma(A)\). Varying \(m\) gives
+\(\sigma(A)\subseteq[0,1]\). Transitivity forces connected spectrum
+by the Riesz projection argument in Section~\ref{sec:classification},
+so the two endpoints give \(\sigma(A)=[0,1]\).
+\end{proof}
+
+\section*{Declaration on the use of generative AI}
+
+We used OpenAI ChatGPT and Codex to explore and develop the mathematical
+constructions, assist with checking the written arguments, and draft and
+revise the manuscript and its \LaTeX{} source. The authors are responsible
+for the mathematical claims, references, and final text.
+
+\section*{Status of the Lean development}
+
+A preliminary Lean~4 development records several statements corresponding
+to this manuscript. It treats the prescribed-spectrum construction and
+the Foia\c{s}--Pearcy transfer as axioms. The current definition of the
+essential spectrum is a placeholder for the Fredholm essential spectrum
+used in the paper. The written proofs in the manuscript supply the
+arguments for these results. The present Lean development does not
+constitute an axiom-free formal verification of the main theorem or
+its application to Halmos's third problem.
+
+\begin{thebibliography}{99}
+\normalsize
+
+\bibitem{AFV}
+C.~Apostol, C.~Foia\c{s}, and D.~Voiculescu,
+\emph{On the norm-closure of nilpotents. II},
+Rev. Roumaine Math. Pures Appl. \textbf{19} (1974), 549--557.
+
+\bibitem{Badea}
+C.~Badea,
+\emph{A Hilbert space operator without non-trivial closed invariant subspaces:
+The coupled-block construction explained},
+preprint, 4 December 2026,
+\href{https://hexagonmath.org/2612.00458v1}{Hexagon 2612.00458v1}.
+
+\bibitem{BK}
+H.~Bercovici and L.~K\'erchy,
+\emph{Quasisimilarity and properties of the commutant of \(C_{11}\) contractions},
+Acta Sci. Math. (Szeged) \textbf{45} (1983), 67--74.
+
+\bibitem{BCP}
+S.~Brown, B.~Chevreau, and C.~Pearcy,
+\emph{On the structure of contraction operators. II},
+J. Funct. Anal. \textbf{76} (1988), no.~1, 30--55.
+
+\bibitem{BS}
+T.~B\"uhler and D.~A.~Salamon,
+\emph{Functional Analysis},
+Graduate Studies in Mathematics, vol.~191, Amer. Math. Soc., Providence, RI, 2018.
+
+\bibitem{CCFH}
+B.~Chen, G.~Cheng, X.~Fang, and S.~Hou,
+\emph{A construction of Bergman invariant subspaces with infinite-dimensional gaps},
+\href{https://arxiv.org/abs/2612.05976v1}{arXiv:2612.05976v1}, 2026.
+
+\bibitem{Claude}
+Claude (Anthropic),
+\emph{A counterexample to the invariant subspace problem on \(\ell^2\)},
+preprint, 2 December 2026,
+\href{https://hexagonmath.org/2612.00240v1}{Hexagon 2612.00240v1}.
+
+\bibitem{DFP}
+R.~G.~Douglas, C.~Foia\c{s}, and C.~M.~Pearcy,
+\emph{Common cyclic vectors for an operator and its inverse},
+Acta Sci. Math. (Szeged) \textbf{71} (2005), 733--739.
+
+\bibitem{FHJZ}
+J.~Fang, B.~Hou, C.~Jiang, and Y.~Zhang,
+\emph{The invariant subspace problem and Rosenblum operators II},
+\href{https://arxiv.org/abs/2610.11202}{arXiv:2610.11202}, 2026.
+
+\bibitem{FP}
+C.~Foia\c{s} and C.~M.~Pearcy,
+\emph{(BCP)-operators and enrichment of invariant subspace lattices},
+J. Operator Theory \textbf{9} (1983), no.~1, 187--202.
+
+\bibitem{FPSN}
+C.~Foia\c{s}, C.~M.~Pearcy, and B.~Sz.-Nagy,
+\emph{Contractions with spectral radius one and invariant subspaces},
+Acta Sci. Math. (Szeged) \textbf{43} (1981), 273--280.
+
+\bibitem{Halmos}
+P.~R.~Halmos,
+\emph{Ten problems in Hilbert space},
+Bull. Amer. Math. Soc. \textbf{76} (1970), no.~5, 887--933.
+
+\bibitem{JJW}
+K.~Ji, C.~Jiang, and Z.~Wang,
+\emph{Invariant subspaces for perturbed subnormal operators and their square roots},
+\href{https://arxiv.org/abs/2612.12242v1}{arXiv:2612.12242v1}, 2026.
+
+\bibitem{Rudin}
+W.~Rudin,
+\emph{Real and Complex Analysis}, 3rd ed.,
+McGraw-Hill, New York, 1987.
+
+\bibitem{Skoufranis}
+P.~Skoufranis,
+\emph{Normal limits of nilpotent operators in \(C^*\)-algebras},
+J. Operator Theory \textbf{72} (2014), no.~1, 135--158.
+
+\end{thebibliography}
+
+\end{document}
