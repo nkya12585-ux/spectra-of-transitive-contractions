@@ -1,6 +1,6 @@
 # Spectra of Transitive Contractions and Halmos's Third Problem
 
-[Read the preprint (PDF)](Spectra_of_Transitive_Contractions.pdf) · [LaTeX source](Spectra_of_Transitive_Contractions.tex)
+[Read the preprint (PDF)](Spectra_of_Transitive_Contractions.pdf) · [LaTeX source](Spectra_of_Transitive_Contractions.tex) · [Lean 4 source](lean/)
 
 A bounded operator on a complex Hilbert space is *transitive* if its only closed invariant subspaces are the zero subspace and the whole space. This preprint determines exactly which sets occur as the spectra of transitive contractions on a separable infinite-dimensional complex Hilbert space.
 
@@ -21,6 +21,28 @@ pdflatex Spectra_of_Transitive_Contractions.tex
 pdflatex Spectra_of_Transitive_Contractions.tex
 ```
 
-## Proof and formalization status
+## Lean formalization and verification scope
 
-The proofs are presented in the manuscript. A preliminary Lean 4 development was used to check selected auxiliary arguments and the dependence of several statements on their hypotheses. In that development the prescribed-spectrum construction and the Foiaş–Pearcy transfer are assumed as axioms, and the Fredholm essential spectrum has a placeholder definition. The manuscript includes the disclosure of generative AI use and the scope of the Lean work.
+The core prescribed-spectrum construction is fully formalized in Lean 4. On every separable infinite-dimensional complex Hilbert space, `exists_transitive_C00_contraction_with_spectrum` constructs a transitive contraction of class C₀₀ with spectrum and Fredholm essential spectrum equal to each admissible set K. This theorem has no external literature interface parameters. The accretive semigroup conclusion and the half-annulus construction with transitive operator and inverse are also formalized without those parameters.
+
+Three classical literature results are supplied through explicit proof parameters in `ExternalTheorems.lean`.
+
+| Result | Explicit literature inputs |
+|---|---|
+| Full equivalence in Theorem 1.1 (`thm_main`) | `RieszConnectedness H`, `BCPTheorem H` |
+| Halmos counterexample (`cor_halmos`) | `FoiasPearcyTransfer H` |
+| Higher-power conclusion for the half-annulus (`prop_annulus`) | `BCPTheorem H` |
+
+The project proves these implications given the interface proofs. Formal proofs of the three classical inputs remain to be supplied. Their sources, applicable space assumptions, and the derivation of each interface are documented in [the literature interface notes](lean/SpectraTransitive/CITATIONS.md).
+
+An independent rebuild on 10 December 2026 completed successfully (6368 Lake jobs). All 19 project source files matched the supplied bundle by SHA-256, and all nine dependency revisions matched its lock file. A fresh audit of 13 core and supporting declarations reported only `propext`, `Classical.choice`, and `Quot.sound`. Read the complete theorem types alongside the axiom report, since the literature inputs appear as theorem parameters. A regression check confirms that zero lies outside the Fredholm essential spectrum of the identity operator.
+
+From `lean/`, with Lean 4.36.0 installed, run
+
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+Lean and Mathlib revisions are pinned in `lean-toolchain` and `lake-manifest.json`. The manuscript contains the declaration of generative AI use.
