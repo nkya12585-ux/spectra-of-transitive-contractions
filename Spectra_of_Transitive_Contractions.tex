@@ -8,26 +8,16 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{etoolbox}
 
-% Match the compact title, byline, and abstract spacing of the v6 layout.
+% Set compact title and abstract spacing.
 \makeatletter
-\patchcmd{\@setauthors}{\@topsep30\p@}{\@topsep22\p@}{}{}
 \patchcmd{\@setabstracta}{\skip@20\p@}{\skip@16\p@}{}{}
 \patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@17\p@}{}{}
 \makeatother
 
 \title[Spectra of transitive contractions]{Spectra of transitive contractions\\
 and Halmos's third problem}
-\author{Li Gao}
-\address{Wuhan Institute of Quantum Technology, Wuhan 430075, China}
-\email{gao.li@whu.edu.cn}
 
-\author{Zerong Li}
-\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
-\email{2023302012015@whu.edu.cn}
 
-\author{Maofa Wang}
-\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
-\email{mfwang.math@whu.edu.cn}
 
 \date{December 10, 2026}
 \subjclass[2020]{Primary 47A15. Secondary 47A10, 47B40}
@@ -56,7 +46,6 @@ and Halmos's third problem}
 \setlength{\emergencystretch}{1em}
 \allowdisplaybreaks[1]
 \hypersetup{
-  pdfauthor={Li Gao, Zerong Li, and Maofa Wang},
   pdftitle={Spectra of transitive contractions and Halmos's third problem},
   pdfsubject={A prescribed-spectrum construction for Hilbert-space contractions}
 }
@@ -130,8 +119,10 @@ For a closed \(T\)-invariant subspace
 \(M\), invariance under \(T^{-1}\) is equivalent to \(TM=M\).
 \mbox{Ji, Jiang, and Wang} give an affirmative answer for invertible
 trace-class perturbations of subnormal operators
-\cite[Corollary~3.4]{JJW}. The transfer from the interval realization to the \mbox{counterexample}
-uses the Foia\c{s}--Pearcy functional calculus
+\cite[Corollary~3.4]{JJW}. Yongxi Lin previously announced a negative answer in his public Lean~4
+development~\cite{LinHalmos}. We obtain a counterexample by an independent route:
+we first realize the interval \(K=[0,1]\) and then apply the
+Foia\c{s}--Pearcy functional calculus
 \cite[Theorem~5.1 and Corollary~5.3]{FP} (Corollary~\ref{cor:halmos}).
 
 \begin{samepage}
@@ -1561,6 +1552,11 @@ by the Riesz projection argument in Section~\ref{sec:classification},
 so the two endpoints give \(\sigma(A)=[0,1]\).
 \end{proof}
 
+\section*{Acknowledgments}
+
+We thank Yongxi Lin for making his counterexample to Halmos's third
+problem and its Lean formalization publicly available.
+
 \section*{Declaration on the use of generative AI}
 
 We used OpenAI ChatGPT and Codex to explore and develop the mathematical
@@ -1649,6 +1645,12 @@ Bull. Amer. Math. Soc. \textbf{76} (1970), no.~5, 887--933.
 K.~Ji, C.~Jiang, and Z.~Wang,
 \emph{Invariant subspaces for perturbed subnormal operators and their square roots},
 \href{https://arxiv.org/abs/2612.12242v1}{arXiv:2612.12242v1}, 2026.
+
+\bibitem{LinHalmos}
+Y.~Lin,
+\emph{Transitive operators on classical Banach spaces},
+public Lean~4 development accompanying the draft of 5 December 2026,
+\url{https://github.com/CoolRmal/transitive-operators}.
 
 \bibitem{Rudin}
 W.~Rudin,
