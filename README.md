@@ -1,6 +1,6 @@
 # Spectra of Transitive Contractions and Halmos's Third Problem
 
-[Read the preprint (PDF)](Spectra_of_Transitive_Contractions.pdf) · [LaTeX source](Spectra_of_Transitive_Contractions.tex) · [Lean 4 source](lean/)
+[Read the preprint (PDF)](Spectra_of_Transitive_Contractions.pdf) · [LaTeX source](Spectra_of_Transitive_Contractions.tex)
 
 A bounded operator on a complex Hilbert space is *transitive* if its only closed invariant subspaces are the zero subspace and the whole space. This preprint determines exactly which sets occur as the spectra of transitive contractions on a separable infinite-dimensional complex Hilbert space.
 
@@ -23,6 +23,4 @@ pdflatex Spectra_of_Transitive_Contractions.tex
 
 ## Proof and formalization status
 
-The proofs are presented in the manuscript. The [preliminary Lean 4 development](lean/) was used to check selected auxiliary arguments and the dependence of several statements on their hypotheses. In that development the prescribed-spectrum construction and the Foiaş–Pearcy transfer are assumed as axioms, and the Fredholm essential spectrum has a placeholder definition. The manuscript includes the disclosure of generative AI use and the scope of the Lean work.
-
-The Lean files are organized as a Lake project. From `lean/`, run `lake update`, `lake build`, and `lake env lean TransitiveContractions/MainAudit.lean` to display the axiom dependencies. The project pins Lean and Mathlib.
+The proofs are presented in the manuscript. A preliminary Lean 4 development was used to check selected auxiliary arguments and the dependence of several statements on their hypotheses. In that development the prescribed-spectrum construction and the Foiaş–Pearcy transfer are assumed as axioms, and the Fredholm essential spectrum has a placeholder definition. The manuscript includes the disclosure of generative AI use and the scope of the Lean work.
