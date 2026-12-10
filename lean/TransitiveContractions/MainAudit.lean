@@ -1,0 +1,9 @@
+import TransitiveContractions.TheoremMain
+import TransitiveContractions.Applications
+
+#print axioms TransitiveContractions.norm_aeval_sub_aeval_le
+#print axioms TransitiveContractions.theorem_2_1
+#print axioms TransitiveContractions.theorem_2_1_c00_essential
+#print axioms TransitiveContractions.corollary_8_1
+#print axioms TransitiveContractions.corollary_8_2
+#print axioms TransitiveContractions.proposition_8_3
